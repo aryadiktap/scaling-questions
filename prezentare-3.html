@@ -51,7 +51,7 @@ h2{font:700 clamp(1.9rem,7vmin,4.6rem)/1.02 "Space Grotesk",system-ui;letter-spa
 :focus-visible{outline:3px solid #FFD23F;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.pg{transition:none}}
 @media(max-width:620px){.pr{grid-template-columns:1fr}.ctl button.opt{display:none}}
-</style><style id="sqnav-css">.sqnav{position:sticky;top:0;z-index:100;height:44px;display:flex;align-items:center;gap:.3rem;padding:0 .7rem;background:#12263A;overflow-x:auto;font:600 .85rem/1 system-ui,-apple-system,sans-serif}.sqnav a{color:#DDE7F0;text-decoration:none;padding:.55rem .75rem;border-radius:999px;white-space:nowrap;display:inline-flex;align-items:center;min-height:32px}.sqnav a:hover{background:rgba(255,255,255,.14)}.sqnav a[aria-current=page]{background:#fff;color:#12263A}.sqnav a.h{font-family:Georgia,serif;font-weight:700;color:#fff;margin-right:.3rem}.sqnav a:focus-visible{outline:2px solid #F2A33A;outline-offset:1px}</style></head><body><nav class="sqnav" aria-label="Navigare principală"><a class="h" href="index.html">Scaling Questions</a><a href="index.html">Acasă</a><a href="pe-scurt.html">Pe scurt</a><a href="fise-completate.html">Fișe</a><a href="manual.html">Manual cu voce</a><a href="modele.html" aria-current="page">4 modele</a></nav>
+.sqv-dock{bottom:4.6rem}</style><style id="sqnav-css">.sqnav{position:sticky;top:0;z-index:100;height:44px;display:flex;align-items:center;gap:.3rem;padding:0 .7rem;background:#12263A;overflow-x:auto;font:600 .85rem/1 system-ui,-apple-system,sans-serif}.sqnav a{color:#DDE7F0;text-decoration:none;padding:.55rem .75rem;border-radius:999px;white-space:nowrap;display:inline-flex;align-items:center;min-height:32px}.sqnav a:hover{background:rgba(255,255,255,.14)}.sqnav a[aria-current=page]{background:#fff;color:#12263A}.sqnav a.h{font-family:Georgia,serif;font-weight:700;color:#fff;margin-right:.3rem}.sqnav a:focus-visible{outline:2px solid #F2A33A;outline-offset:1px}</style></head><body><nav class="sqnav" aria-label="Navigare principală"><a class="h" href="index.html">Scaling Questions</a><a href="index.html">Acasă</a><a href="pe-scurt.html">Pe scurt</a><a href="fise-completate.html">Fișe</a><a href="manual.html">Manual cu voce</a><a href="modele.html" aria-current="page">4 modele</a></nav>
 <div class="pg" id="pg"></div>
 <main class="deck" id="slide" aria-live="polite"></main>
 <div class="notes" id="notes" hidden></div>
@@ -79,21 +79,21 @@ function heat(){let h='<table class="hm"><tr><th>Chestionar</th><th>Start</th>'+
  GL.forEach(g=>{h+='<tr class="p" style="--c:'+PC[g[0].n]+'"><td>'+g[0].n+' · '+nameOf(g)+'</td><td class="c" style="'+shade(g[0].pre)+'">'+g[0].pre+'</td>'+g.map(r=>'<td class="c" style="'+shade(r.post)+'">'+r.post+'</td>').join('')+'<td><b>+'+gain(g)+'</b></td></tr>';});
  return h+'</table>';}
 function person(n){const gs=GL.filter(g=>g[0].n===n);const s=avg(gs.map(g=>g[0].pre)),e=avg(gs.map(g=>g[g.length-1].post));
- return {bg:PC[n],fg:'#fff',note:n+': creștere medie de '+f1(e-s)+' puncte, de la '+f1(s)+' la '+f1(e)+'. Fiecare rând este un chestionar, cu cele cinci scoruri la care a ajuns.',
+ return {bg:PC[n],fg:'#fff',voice:'p-'+n.toLowerCase(),note:n+': creștere medie de '+f1(e-s)+' puncte, de la '+f1(s)+' la '+f1(e)+'. Fiecare rând este un chestionar, cu cele cinci scoruri la care a ajuns.',
   html:()=>'<p class="kick">Persoana</p><h2>'+n+' <span style="color:#FFD23F">+'+f1(e-s)+'</span></h2>'+gs.map(g=>'<div class="pr"><span class="nm">'+nameOf(g)+'</span><div class="tr"><b style="left:'+(g[0].pre*10)+'%;width:'+(gain(g)*10)+'%"></b><i style="left:'+(g[0].pre*10)+'%"></i></div><span class="ch">'+[g[0].pre].concat(g.map(r=>r.post)).join(' → ')+'</span></div>').join('')};}
 const SL=[
  {bg:'#0F2A43',fg:'#fff',voice:'intro',note:'Prezentăm sistemul Scaling Questions: patru persoane, patru chestionare fiecare, aplicate de patru ori la două săptămâni.',html:()=>'<p class="kick">Master NLP</p><h1>Scaling Questions</h1><p class="lead">Patru persoane. Patru chestionare fiecare. Patru aplicări, la două săptămâni.</p>'},
  {bg:'#FFD23F',fg:'#0F2A43',voice:'pas1',note:'Măsurăm cu o scală de la 0 la 10, definită de participant. Cercul alb este scorul mediu de start, cel închis scorul mediu final.',html:()=>'<p class="kick">Ce măsurăm</p><h2>Un număr de la 0 la 10, înainte și după.</h2>'+ruler()},
- {bg:'#3A86FF',fg:'#fff',note:'Cei cinci pași sunt aceiași la fiecare aplicare. Vezi manualul cu voce pentru fiecare pas în detaliu.',html:()=>'<p class="kick">Cum se aplică</p><h2>Cinci pași, mereu aceiași.</h2><div class="five"><div><b>1</b><span>Tema și scala</span></div><div><b>2</b><span>Scor înainte</span></div><div><b>3</b><span>Două tehnici NLP</span></div><div><b>4</b><span>Scor după</span></div><div><b>5</b><span>Sinteza și salvarea</span></div></div>'},
+ {bg:'#3A86FF',fg:'#fff',voice:'pas1,pas2,pas3,pas4,pas5',note:'Cei cinci pași sunt aceiași la fiecare aplicare. Vezi manualul cu voce pentru fiecare pas în detaliu.',html:()=>'<p class="kick">Cum se aplică</p><h2>Cinci pași, mereu aceiași.</h2><div class="five"><div><b>1</b><span>Tema și scala</span></div><div><b>2</b><span>Scor înainte</span></div><div><b>3</b><span>Două tehnici NLP</span></div><div><b>4</b><span>Scor după</span></div><div><b>5</b><span>Sinteza și salvarea</span></div></div>'},
  {bg:'#FFFFFF',fg:'#0F2A43',voice:'calendar',note:'La fiecare dată se aplică toate cele patru chestionare ale unei persoane. Media scorului de după crește la fiecare dată.',html:()=>'<p class="kick">Calendar</p><h2>Patru date. Șaisprezece chestionare la fiecare.</h2><div class="dy">'+dates.map((d,i)=>'<div><b>'+dm(d)+'</b><span>aplicarea '+(i+1)+' · media după: '+f1(avg(R.filter(r=>r.d===d).map(r=>r.post)))+'</span></div>').join('')+'</div>'},
  {bg:'#0F2A43',fg:'#fff',voice:'interpretare',note:'Scorul a urcat în '+up+' din '+R.length+' aplicări, iar în '+(R.length-up)+' sesiuni a rămas la fel. Creșterea medie pe chestionar este în jur de cinci puncte, de la start la final.',html:()=>'<p class="kick">Rezultatul</p><div class="big">'+up+' / '+R.length+'</div><h2>aplicări au urcat. Creștere medie: +'+f1(avg(GL.map(gain)))+' puncte pe chestionar.</h2>'},
  {bg:'#FFFFFF',fg:'#0F2A43',voice:'harta',note:'Fiecare căsuță este scorul de după. Cu cât e mai închisă, cu atât scorul e mai mare.',html:()=>'<p class="kick">Toate scorurile</p>'+heat()},
- Object.assign(person('Ramona'),{voice:'grafic'}), person('Liliana'), person('Loredana'), person('Cosmin'),
+ person('Ramona'), person('Liliana'), person('Loredana'), person('Cosmin'),
  {bg:'#1F5C55',fg:'#fff',voice:'structura',note:'Datele pleacă din fișă prin Make în foaia Google. Paginile publice afișează rezultatele, cu aceleași culori și aceeași navigare.',html:()=>'<p class="kick">Cum e construit</p><h2>Colectare și afișare.</h2><div class="flow"><div>Fișa</div><span>→</span><div>Make</div><span>→</span><div>Foaia Google</div></div><div class="flow"><div>Pe scurt</div><div>Fișe completate</div><div>16 pagini</div><div>Manual cu voce</div></div>'},
  {bg:'#FF5C7A',fg:'#0F2A43',note:'Ce urmează: alegem modelul de prezentare, legăm vocea la fiecare pas și înlocuim datele demonstrative cu cele reale.',html:()=>'<p class="kick">Mai departe</p><h2>Alegem modelul. Legăm vocea. Punem datele reale.</h2><p class="lead">Datele de acum sunt demonstrative.</p>'}
 ];
 let i=0, notesOn=false;
-const A=new Audio();
+const A={pause:function(){if(window.SQV)SQV.stop();}};
 function vbtn(on){const b=$('vo');b.hidden=!SL[i].voice;b.setAttribute('aria-pressed',String(!!on));b.textContent=on?'Oprește vocea':'Ascultă vocea';}
 function show(k){i=Math.max(0,Math.min(SL.length-1,k));const s=SL[i];A.pause();
  $('slide').innerHTML='<section class="sl" style="background:'+s.bg+';color:'+s.fg+'">'+s.html()+'</section>';
@@ -102,9 +102,9 @@ function show(k){i=Math.max(0,Math.min(SL.length-1,k));const s=SL[i];A.pause();
 $('prev').addEventListener('click',()=>show(i-1));$('next').addEventListener('click',()=>show(i+1));
 $('nt').addEventListener('click',()=>{notesOn=!notesOn;$('notes').hidden=!notesOn;$('nt').setAttribute('aria-pressed',String(notesOn));});
 $('fs').addEventListener('click',()=>{const d=document.documentElement;if(document.fullscreenElement){document.exitFullscreen();}else if(d.requestFullscreen){d.requestFullscreen();}});
-$('vo').addEventListener('click',()=>{const v=SL[i].voice;if(!v)return;if(!A.paused){A.pause();vbtn(false);return;}A.src='audio/'+FILES[v];A.play().catch(()=>{});vbtn(true);});
-A.onended=()=>vbtn(false);
+$('vo').addEventListener('click',()=>{const v=SL[i].voice;if(!v||!window.SQV)return;if(SQV.isPlaying()){SQV.stop();vbtn(false);return;}SQV.playIds(v.split(','),'Diapozitivul '+(i+1));vbtn(true);});
+
 document.addEventListener('keydown',e=>{const k=e.key;if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();show(i+1);}else if(k==='ArrowLeft'||k==='PageUp'){show(i-1);}else if(k==='Home'){show(0);}else if(k==='End'){show(SL.length-1);}else if(k==='n'||k==='N'){$('nt').click();}else if(k==='f'||k==='F'){$('fs').click();}});
 let tx=null;document.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;});document.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)show(i+(dx<0?1:-1));tx=null;});
 const h0=(typeof location!=='undefined'&&parseInt(location.hash.slice(1),10))||1; show(h0-1);
-</script></body></html>
+</script><script src="voice.js"></script><script>if(window.SQV){SQV.onstate=function(on){vbtn(on)};}</script></body></html>
