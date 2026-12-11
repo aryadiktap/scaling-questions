@@ -1,0 +1,110 @@
+<!DOCTYPE html><html lang="ro"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Model 3 · Diapozitive — Scaling Questions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:18px/1.5 "Space Grotesk",system-ui,sans-serif;background:#000;color:#fff;overflow:hidden}
+.deck{position:fixed;left:0;right:0;top:44px;bottom:58px}
+.sl{height:100%;padding:clamp(1.2rem,5.5vmin,4.5rem) clamp(1.2rem,6vmin,5rem);display:flex;flex-direction:column;justify-content:center;overflow:auto}
+.kick{font-weight:600;font-size:clamp(1rem,2.4vmin,1.5rem);opacity:.85;margin-bottom:.6rem}
+h1{font:700 clamp(2.4rem,10vmin,7rem)/.98 "Space Grotesk",system-ui;letter-spacing:-.03em;max-width:14ch}
+h2{font:700 clamp(1.9rem,7vmin,4.6rem)/1.02 "Space Grotesk",system-ui;letter-spacing:-.025em;max-width:18ch}
+.lead{font-size:clamp(1.1rem,3vmin,2rem);max-width:30ch;margin-top:1rem;opacity:.92}
+.rl{position:relative;height:6rem;margin:2.4rem .6rem 0}
+.rl .ln{position:absolute;left:0;right:0;top:2.2rem;height:8px;background:currentColor;border-radius:4px}
+.rl .t{position:absolute;top:1.9rem;width:3px;height:1.6rem;background:currentColor}
+.rl .n{position:absolute;top:3.7rem;font-weight:700;transform:translateX(-50%);font-size:1.2rem}
+.rl .m{position:absolute;top:1.1rem;width:2.8rem;height:2.8rem;margin-left:-1.4rem;border-radius:50%;border:5px solid #FFD23F;background:#0F2A43;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.rl .m.b{background:#fff;color:#0F2A43;border-color:#0F2A43}
+.five{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.8rem;margin-top:1.6rem}
+.five div{background:rgba(255,255,255,.16);border:3px solid #fff;border-radius:14px;padding:.9rem}
+.five b{display:block;font-size:clamp(2rem,6vmin,3.4rem);line-height:1}
+.five span{font-size:clamp(1rem,2.4vmin,1.4rem);font-weight:600}
+.dy{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.8rem;margin-top:1.6rem}
+.dy div{border:3px solid #0F2A43;border-radius:14px;padding:.9rem}
+.dy b{display:block;font-size:clamp(1.8rem,6vmin,3.6rem);line-height:1}
+.dy span{font-weight:600}
+.big{font:700 clamp(4rem,22vmin,15rem)/.9 "Space Grotesk",system-ui;letter-spacing:-.05em;color:#FFD23F}
+.hm{border-collapse:collapse;font-size:clamp(.7rem,1.9vmin,1rem);margin-top:.8rem;width:100%;max-width:56rem}
+.hm td,.hm th{padding:.12rem .35rem;text-align:center}
+.hm td:first-child,.hm th:first-child{text-align:left;white-space:nowrap}
+.hm td.c{font-weight:700;border-radius:4px}
+.hm tr.p td:first-child{border-left:6px solid var(--c);padding-left:.5rem}
+.pr{display:grid;grid-template-columns:minmax(9rem,16rem) 1fr minmax(7rem,12rem);gap:.8rem;align-items:center;margin-top:.9rem}
+.pr .nm{font-weight:700;font-size:clamp(1rem,2.6vmin,1.5rem)}
+.tr{position:relative;height:16px;background:rgba(255,255,255,.28);border-radius:8px}
+.tr b{position:absolute;top:0;height:100%;background:#fff;border-radius:8px}
+.tr i{position:absolute;top:-5px;width:26px;height:26px;margin-left:-13px;border-radius:50%;border:4px solid #fff;background:transparent}
+.ch{font-weight:700;font-size:clamp(.9rem,2.2vmin,1.2rem);white-space:nowrap}
+.flow{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-top:1.6rem}
+.flow div{border:3px solid #fff;border-radius:14px;padding:.9rem 1.2rem;font-weight:700;font-size:clamp(1.1rem,3vmin,1.9rem)}
+.flow span{font-size:clamp(1.5rem,4vmin,2.6rem);font-weight:700}
+.ctl{position:fixed;left:0;right:0;bottom:0;height:58px;background:#0B1623;display:flex;align-items:center;gap:.4rem;padding:0 .6rem;border-top:1px solid #243449}
+.ctl button{min-height:44px;min-width:44px;border:0;border-radius:10px;background:#1B2B40;color:#fff;font:600 .95rem "Space Grotesk",system-ui;cursor:pointer;padding:0 .8rem}
+.ctl button:hover{background:#2A405C}.ctl .sp{flex:1}
+.ctl .ct{font-variant-numeric:tabular-nums;min-width:4.2rem;text-align:center;font-weight:600}
+.ctl button[aria-pressed=true]{background:#FFD23F;color:#0B1623}
+.pg{position:fixed;left:0;top:44px;height:5px;background:#FFD23F;z-index:30;transition:width .2s}
+.notes{position:fixed;left:.6rem;right:.6rem;bottom:66px;background:#fff;color:#0B1623;border-radius:12px;padding:.8rem 1rem;font-size:1rem;box-shadow:0 8px 30px rgba(0,0,0,.4);z-index:40}
+.notes[hidden]{display:none}
+:focus-visible{outline:3px solid #FFD23F;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.pg{transition:none}}
+@media(max-width:620px){.pr{grid-template-columns:1fr}.ctl button.opt{display:none}}
+</style><style id="sqnav-css">.sqnav{position:sticky;top:0;z-index:100;height:44px;display:flex;align-items:center;gap:.3rem;padding:0 .7rem;background:#12263A;overflow-x:auto;font:600 .85rem/1 system-ui,-apple-system,sans-serif}.sqnav a{color:#DDE7F0;text-decoration:none;padding:.55rem .75rem;border-radius:999px;white-space:nowrap;display:inline-flex;align-items:center;min-height:32px}.sqnav a:hover{background:rgba(255,255,255,.14)}.sqnav a[aria-current=page]{background:#fff;color:#12263A}.sqnav a.h{font-family:Georgia,serif;font-weight:700;color:#fff;margin-right:.3rem}.sqnav a:focus-visible{outline:2px solid #F2A33A;outline-offset:1px}</style></head><body><nav class="sqnav" aria-label="Navigare principală"><a class="h" href="index.html">Scaling Questions</a><a href="index.html">Acasă</a><a href="pe-scurt.html">Pe scurt</a><a href="fise-completate.html">Fișe</a><a href="manual.html">Manual cu voce</a><a href="modele.html" aria-current="page">4 modele</a></nav>
+<div class="pg" id="pg"></div>
+<main class="deck" id="slide" aria-live="polite"></main>
+<div class="notes" id="notes" hidden></div>
+<div class="ctl" role="group" aria-label="Control prezentare"><button id="prev" type="button" aria-label="Diapozitivul anterior">←</button><span class="ct" id="ct"></span><button id="next" type="button" aria-label="Diapozitivul următor">→</button><span class="sp"></span><button id="vo" type="button" aria-pressed="false" hidden>Ascultă vocea</button><button class="opt" id="nt" type="button" aria-pressed="false">Note (N)</button><button class="opt" id="fs" type="button">Ecran complet (F)</button></div>
+<script src="data.js"></script><script>
+const SQ=window.SQ, $=id=>document.getElementById(id);
+const R=SQ.rows.map(a=>({n:a[0],ti:a[1],ev:a[2],d:a[3],pre:a[4],post:a[5],t:a[6],s:a[7]}));
+const f1=n=>(Math.round(n*10)/10).toString().replace('.',',');
+const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
+const MON=['ian','feb','mar','apr','mai','iun','iul','aug','sep','oct','nov','dec'];
+const dm=s=>{const p=s.split('-');return (+p[2])+' '+MON[+p[1]-1]};
+const G={};R.forEach(r=>{const k=r.n+'|'+r.ti;(G[k]=G[k]||[]).push(r)});
+const GL=Object.values(G).map(g=>g.sort((a,b)=>a.ev-b.ev));
+const gain=g=>g[g.length-1].post-g[0].pre;
+
+const FILES={"intro": "01-intro.mp3", "pas1": "02-pas1.mp3", "pas2": "03-pas2.mp3", "pas3": "04-pas3.mp3", "pas4": "05-pas4.mp3", "pas5": "06-pas5.mp3", "calendar": "07-calendar.mp3", "grafic": "08-grafic.mp3", "harta": "09-harta.mp3", "variante": "10-variante.mp3", "structura": "11-structura.mp3", "interpretare": "12-interpretare.mp3"};
+const PC=SQ.col, nameOf=g=>g[0].t;
+const dates=SQ.dates;
+const up=R.filter(r=>r.post>r.pre).length;
+const a0=avg(GL.map(g=>g[0].pre)), a1=avg(GL.map(g=>g[g.length-1].post));
+function ruler(){let s='<div class="ln"></div>';for(let v=0;v<=10;v++){s+='<span class="t" style="left:'+(v*10)+'%"></span>'+(v%5===0?'<span class="n" style="left:'+(v*10)+'%">'+v+'</span>':'');}
+ return '<div class="rl">'+s+'<span class="m b" style="left:'+(a0*10)+'%">'+f1(a0)+'</span><span class="m" style="left:'+(a1*10)+'%">'+f1(a1)+'</span></div>';}
+function shade(v){const l=96-v*6.4;return 'background:hsl(172,45%,'+l+'%);color:'+(v>=7?'#fff':'#12263A');}
+function heat(){let h='<table class="hm"><tr><th>Chestionar</th><th>Start</th>'+dates.map(d=>'<th>'+dm(d)+'</th>').join('')+'<th>Total</th></tr>';
+ GL.forEach(g=>{h+='<tr class="p" style="--c:'+PC[g[0].n]+'"><td>'+g[0].n+' · '+nameOf(g)+'</td><td class="c" style="'+shade(g[0].pre)+'">'+g[0].pre+'</td>'+g.map(r=>'<td class="c" style="'+shade(r.post)+'">'+r.post+'</td>').join('')+'<td><b>+'+gain(g)+'</b></td></tr>';});
+ return h+'</table>';}
+function person(n){const gs=GL.filter(g=>g[0].n===n);const s=avg(gs.map(g=>g[0].pre)),e=avg(gs.map(g=>g[g.length-1].post));
+ return {bg:PC[n],fg:'#fff',note:n+': creștere medie de '+f1(e-s)+' puncte, de la '+f1(s)+' la '+f1(e)+'. Fiecare rând este un chestionar, cu cele cinci scoruri la care a ajuns.',
+  html:()=>'<p class="kick">Persoana</p><h2>'+n+' <span style="color:#FFD23F">+'+f1(e-s)+'</span></h2>'+gs.map(g=>'<div class="pr"><span class="nm">'+nameOf(g)+'</span><div class="tr"><b style="left:'+(g[0].pre*10)+'%;width:'+(gain(g)*10)+'%"></b><i style="left:'+(g[0].pre*10)+'%"></i></div><span class="ch">'+[g[0].pre].concat(g.map(r=>r.post)).join(' → ')+'</span></div>').join('')};}
+const SL=[
+ {bg:'#0F2A43',fg:'#fff',voice:'intro',note:'Prezentăm sistemul Scaling Questions: patru persoane, patru chestionare fiecare, aplicate de patru ori la două săptămâni.',html:()=>'<p class="kick">Master NLP</p><h1>Scaling Questions</h1><p class="lead">Patru persoane. Patru chestionare fiecare. Patru aplicări, la două săptămâni.</p>'},
+ {bg:'#FFD23F',fg:'#0F2A43',voice:'pas1',note:'Măsurăm cu o scală de la 0 la 10, definită de participant. Cercul alb este scorul mediu de start, cel închis scorul mediu final.',html:()=>'<p class="kick">Ce măsurăm</p><h2>Un număr de la 0 la 10, înainte și după.</h2>'+ruler()},
+ {bg:'#3A86FF',fg:'#fff',note:'Cei cinci pași sunt aceiași la fiecare aplicare. Vezi manualul cu voce pentru fiecare pas în detaliu.',html:()=>'<p class="kick">Cum se aplică</p><h2>Cinci pași, mereu aceiași.</h2><div class="five"><div><b>1</b><span>Tema și scala</span></div><div><b>2</b><span>Scor înainte</span></div><div><b>3</b><span>Două tehnici NLP</span></div><div><b>4</b><span>Scor după</span></div><div><b>5</b><span>Sinteza și salvarea</span></div></div>'},
+ {bg:'#FFFFFF',fg:'#0F2A43',voice:'calendar',note:'La fiecare dată se aplică toate cele patru chestionare ale unei persoane. Media scorului de după crește la fiecare dată.',html:()=>'<p class="kick">Calendar</p><h2>Patru date. Șaisprezece chestionare la fiecare.</h2><div class="dy">'+dates.map((d,i)=>'<div><b>'+dm(d)+'</b><span>aplicarea '+(i+1)+' · media după: '+f1(avg(R.filter(r=>r.d===d).map(r=>r.post)))+'</span></div>').join('')+'</div>'},
+ {bg:'#0F2A43',fg:'#fff',voice:'interpretare',note:'Scorul a urcat în '+up+' din '+R.length+' aplicări, iar în '+(R.length-up)+' sesiuni a rămas la fel. Creșterea medie pe chestionar este în jur de cinci puncte, de la start la final.',html:()=>'<p class="kick">Rezultatul</p><div class="big">'+up+' / '+R.length+'</div><h2>aplicări au urcat. Creștere medie: +'+f1(avg(GL.map(gain)))+' puncte pe chestionar.</h2>'},
+ {bg:'#FFFFFF',fg:'#0F2A43',voice:'harta',note:'Fiecare căsuță este scorul de după. Cu cât e mai închisă, cu atât scorul e mai mare.',html:()=>'<p class="kick">Toate scorurile</p>'+heat()},
+ Object.assign(person('Ramona'),{voice:'grafic'}), person('Liliana'), person('Loredana'), person('Cosmin'),
+ {bg:'#1F5C55',fg:'#fff',voice:'structura',note:'Datele pleacă din fișă prin Make în foaia Google. Paginile publice afișează rezultatele, cu aceleași culori și aceeași navigare.',html:()=>'<p class="kick">Cum e construit</p><h2>Colectare și afișare.</h2><div class="flow"><div>Fișa</div><span>→</span><div>Make</div><span>→</span><div>Foaia Google</div></div><div class="flow"><div>Pe scurt</div><div>Fișe completate</div><div>16 pagini</div><div>Manual cu voce</div></div>'},
+ {bg:'#FF5C7A',fg:'#0F2A43',note:'Ce urmează: alegem modelul de prezentare, legăm vocea la fiecare pas și înlocuim datele demonstrative cu cele reale.',html:()=>'<p class="kick">Mai departe</p><h2>Alegem modelul. Legăm vocea. Punem datele reale.</h2><p class="lead">Datele de acum sunt demonstrative.</p>'}
+];
+let i=0, notesOn=false;
+const A=new Audio();
+function vbtn(on){const b=$('vo');b.hidden=!SL[i].voice;b.setAttribute('aria-pressed',String(!!on));b.textContent=on?'Oprește vocea':'Ascultă vocea';}
+function show(k){i=Math.max(0,Math.min(SL.length-1,k));const s=SL[i];A.pause();
+ $('slide').innerHTML='<section class="sl" style="background:'+s.bg+';color:'+s.fg+'">'+s.html()+'</section>';
+ $('ct').textContent=(i+1)+' / '+SL.length;$('pg').style.width=((i+1)/SL.length*100)+'%';$('notes').textContent=s.note||'';vbtn(false);
+ const loc=(typeof location!=='undefined')?location:null; if(loc&&loc.hash!=='#'+(i+1)) try{history.replaceState(null,'','#'+(i+1));}catch(e){}}
+$('prev').addEventListener('click',()=>show(i-1));$('next').addEventListener('click',()=>show(i+1));
+$('nt').addEventListener('click',()=>{notesOn=!notesOn;$('notes').hidden=!notesOn;$('nt').setAttribute('aria-pressed',String(notesOn));});
+$('fs').addEventListener('click',()=>{const d=document.documentElement;if(document.fullscreenElement){document.exitFullscreen();}else if(d.requestFullscreen){d.requestFullscreen();}});
+$('vo').addEventListener('click',()=>{const v=SL[i].voice;if(!v)return;if(!A.paused){A.pause();vbtn(false);return;}A.src='audio/'+FILES[v];A.play().catch(()=>{});vbtn(true);});
+A.onended=()=>vbtn(false);
+document.addEventListener('keydown',e=>{const k=e.key;if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();show(i+1);}else if(k==='ArrowLeft'||k==='PageUp'){show(i-1);}else if(k==='Home'){show(0);}else if(k==='End'){show(SL.length-1);}else if(k==='n'||k==='N'){$('nt').click();}else if(k==='f'||k==='F'){$('fs').click();}});
+let tx=null;document.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;});document.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)show(i+(dx<0?1:-1));tx=null;});
+const h0=(typeof location!=='undefined'&&parseInt(location.hash.slice(1),10))||1; show(h0-1);
+</script></body></html>
