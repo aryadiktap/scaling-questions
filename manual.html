@@ -58,7 +58,26 @@ h3{font:700 clamp(1.3rem,4vw,1.6rem)/1.2 "Bricolage Grotesque",Inter,system-ui,s
 :focus-visible{outline:3px solid #F2A33A;outline-offset:2px}
 @media(max-width:700px){.card{grid-template-columns:1fr}.guide{padding-left:1.6rem}.gh{margin-left:1.6rem}.card::before{left:-1.55rem}.guide::before{left:.35rem}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style><style id="sqnav-css">.sqnav{position:sticky;top:0;z-index:100;height:44px;display:flex;align-items:center;gap:.3rem;padding:0 .7rem;background:#12263A;overflow-x:auto;font:600 .85rem/1 system-ui,-apple-system,sans-serif}.sqnav a{color:#DDE7F0;text-decoration:none;padding:.55rem .75rem;border-radius:999px;white-space:nowrap;display:inline-flex;align-items:center;min-height:32px}.sqnav a:hover{background:rgba(255,255,255,.14)}.sqnav a[aria-current=page]{background:#fff;color:#12263A}.sqnav a.h{font-family:Georgia,serif;font-weight:700;color:#fff;margin-right:.3rem}.sqnav a:focus-visible{outline:2px solid #F2A33A;outline-offset:1px}</style></head><body><nav class="sqnav" aria-label="Navigare principală"><a class="h" href="index.html">Scaling Questions</a><a href="index.html">Acasă</a><a href="pe-scurt.html">Pe scurt</a><a href="fise-completate.html">Fișe</a><a href="manual.html" aria-current="page">Manual cu voce</a><a href="modele.html">4 modele</a></nav>
+</style><style id="sqnav-css">.sqnav{position:sticky;top:0;z-index:100;height:44px;display:flex;align-items:center;gap:.3rem;padding:0 .7rem;background:#12263A;overflow-x:auto;font:600 .85rem/1 system-ui,-apple-system,sans-serif}.sqnav a{color:#DDE7F0;text-decoration:none;padding:.55rem .75rem;border-radius:999px;white-space:nowrap;display:inline-flex;align-items:center;min-height:32px}.sqnav a:hover{background:rgba(255,255,255,.14)}.sqnav a[aria-current=page]{background:#fff;color:#12263A}.sqnav a.h{font-family:Georgia,serif;font-weight:700;color:#fff;margin-right:.3rem}.sqnav a:focus-visible{outline:2px solid #F2A33A;outline-offset:1px}
+.card.wide{grid-template-columns:1fr}
+.card.wide h4{font:700 1.05rem "Bricolage Grotesque",Inter,system-ui;margin:1.1rem 0 .3rem}
+.lkbox{background:#F2F7F6;border:2px dashed var(--teal);border-radius:12px;padding:.7rem .9rem;margin:.6rem 0}
+.lkbox .lbl2{display:block;font-weight:700;font-size:.85rem;color:var(--teal);margin-bottom:.2rem}
+.lkbox code{display:block;font:600 .92rem/1.4 ui-monospace,Menlo,Consolas,monospace;word-break:break-all;color:var(--ink);user-select:all}
+.acts{display:flex;gap:.5rem;flex-wrap:wrap;margin:.7rem 0}
+.acts a,.acts button{min-height:48px;padding:0 1.1rem;border-radius:999px;font:700 .98rem Inter,system-ui;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;border:2px solid var(--teal)}
+.acts .pri{background:var(--teal);color:#fff}.acts .pri:hover{background:#174842}
+.acts .sec{background:#fff;color:var(--teal)}.acts .sec:hover{background:var(--teal);color:#fff}
+.gsw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+table.gs{border-collapse:collapse;min-width:52rem;width:100%;font:13px/1.35 Arial,sans-serif}
+table.gs th{background:#F1F3F4;color:#202124;font-weight:700;text-align:left;padding:.35rem .5rem;border:1px solid #DADCE0;white-space:nowrap}
+table.gs td{padding:.3rem .5rem;border:1px solid #E1E3E6;max-width:16rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+table.gs td.rn,table.gs th:first-child{background:#F8F9FA;color:#5F6368;text-align:center;width:2rem;min-width:2rem}
+.st{margin-top:.5rem;font-weight:700;padding:.5rem .7rem;border-radius:8px}
+.st.ok{background:#DDF1E4;color:#14532D}.st.warn{background:#FDEBD0;color:#7A4100}
+.sum{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}
+.sum span{border:2px solid var(--c);color:var(--c);border-radius:999px;padding:.3rem .8rem;font-weight:700;font-size:.9rem;background:#fff}
+</style></head><body><nav class="sqnav" aria-label="Navigare principală"><a class="h" href="index.html">Scaling Questions</a><a href="index.html">Acasă</a><a href="pe-scurt.html">Pe scurt</a><a href="fise-completate.html">Fișe</a><a href="manual.html" aria-current="page">Manual cu voce</a><a href="modele.html">4 modele</a></nav>
 <div class="wrap">
 <header class="hero">
  <p class="eyebrow">Ghid tehnic cu voce și schițe</p>
@@ -117,10 +136,25 @@ h3{font:700 clamp(1.3rem,4vw,1.6rem)/1.2 "Bricolage Grotesque",Inter,system-ui,s
  <div class="body"><span class="chip alt">Construcție</span><h3>Structura proiectului</h3><p class="tx" aria-live="off"><span>Structura proiectului.</span> <span>Fișa trimite datele către Make.</span> <span>Make le scrie în foaia Google.</span> <span>Paginile publice arată rezultatele: pagina Pe scurt, fișele completate, cele șaisprezece pagini pe chestionar și acest manual.</span> <span>Toate folosesc aceleași culori, ca să te orientezi repede.</span> </p>
  <div class="pr"><button class="pl" type="button" aria-pressed="false" aria-label="Ascultă: Structura proiectului"><span class="ic" aria-hidden="true"></span><span class="lbl">Ascultă</span></button><div class="pb" aria-hidden="true"><span></span></div><span class="tm">0:19</span></div><p class="lk"><a href="modele.html">Toate cele 4 modele de prezentare</a><a href="https://docs.google.com/spreadsheets/d/1tpjzIU1b2Uq2igwAHUnbVU86tSvgdGxzzeMcuPUuNs4/edit">Foaia Google</a></p></div></article>
 
+<article class="card wide" id="s-sheet"><div class="body">
+<span class="chip alt">Construcție</span>
+<h3>Foaia Google: unde se salvează datele</h3>
+<p class="tx">Toate evaluările ajung într-o foaie Google. Foaia este publică și doar pentru citire: se deschide direct, fără cont și fără să ceri acces.</p>
+<div class="lkbox"><span class="lbl2">Linkul exact</span><code id="gsurl">https://docs.google.com/spreadsheets/d/1tpjzIU1b2Uq2igwAHUnbVU86tSvgdGxzzeMcuPUuNs4/edit?usp=sharing</code></div>
+<div class="acts"><a class="pri" href="https://docs.google.com/spreadsheets/d/1tpjzIU1b2Uq2igwAHUnbVU86tSvgdGxzzeMcuPUuNs4/edit?usp=sharing" target="_blank" rel="noopener">Deschide foaia Google</a><button class="sec" id="gscopy" type="button">Copiază linkul</button><a class="sec" href="evaluari-64-randuri.csv" download>Descarcă CSV (64 de rânduri)</a></div>
+<h4>Unde duce</h4>
+<p class="tx">Se deschide pe fila „Sheet1", cu 9 coloane: Data, Nume, Tip fișă, Problema / tema, Evaluare, Scor înainte, Scor după, Diferența, Observații. Fiecare rând este o aplicare a unui chestionar.</p>
+<h4>Cum arată</h4>
+<div class="gsw" id="gsprev">Se încarcă foaia…</div>
+<p class="note" id="gscap" style="margin-top:.4rem"></p><p class="st" id="gsst"></p>
+<h4>Ce date sunt pregătite</h4>
+<p class="tx" id="gstxt"></p><div class="sum" id="gssum"></div>
+</div></article>
 </main>
 <p class="foot">Vrei și partea de teorie (Steve de Shazer, cadrul pentru Master)? <a href="teorie.html">Citește teoria</a>. · Date demonstrative.</p>
 </div>
 <div class="dock" id="dock" hidden role="group" aria-label="Player ghid"><span class="tt" id="dtt"></span><button id="dprev" type="button" aria-label="Pasul anterior">⏮</button><button id="dpp" type="button" aria-label="Redă">▶</button><button id="dnext" type="button" aria-label="Pasul următor">⏭</button><button id="dsp" type="button" aria-label="Viteză">1×</button><button id="dx" type="button" aria-label="Închide player">✕</button></div>
+<script src="data.js"></script>
 <script>
 const SEG = [{"id": "intro", "file": "01-intro.mp3", "dur": 21}, {"id": "pas1", "file": "02-pas1.mp3", "dur": 20}, {"id": "pas2", "file": "03-pas2.mp3", "dur": 24}, {"id": "pas3", "file": "04-pas3.mp3", "dur": 19}, {"id": "pas4", "file": "05-pas4.mp3", "dur": 20}, {"id": "pas5", "file": "06-pas5.mp3", "dur": 18}, {"id": "calendar", "file": "07-calendar.mp3", "dur": 20}, {"id": "grafic", "file": "08-grafic.mp3", "dur": 17}, {"id": "harta", "file": "09-harta.mp3", "dur": 16}, {"id": "interpretare", "file": "12-interpretare.mp3", "dur": 18}, {"id": "variante", "file": "10-variante.mp3", "dur": 19}, {"id": "structura", "file": "11-structura.mp3", "dur": 19}];
 const A = new Audio(); A.preload = 'none';
@@ -153,4 +187,27 @@ document.getElementById('dnext').addEventListener('click', ()=>play(Math.min(SEG
 const dsp=document.getElementById('dsp');
 dsp.addEventListener('click', ()=>{ rate = rate===1?1.25:(rate===1.25?1.5:1); A.playbackRate=rate; dsp.textContent=rate+'×'; });
 document.getElementById('dx').addEventListener('click', ()=>{ A.pause(); queue=false; dock.hidden=true; });
+</script><script>
+(function(){
+ var ID='1tpjzIU1b2Uq2igwAHUnbVU86tSvgdGxzzeMcuPUuNs4', LINK='https://docs.google.com/spreadsheets/d/1tpjzIU1b2Uq2igwAHUnbVU86tSvgdGxzzeMcuPUuNs4/edit?usp=sharing';
+ var $=function(i){return document.getElementById(i)};
+ var HEAD=['Data','Nume','Tip fișă','Problema / tema','Evaluare','Scor înainte','Scor după','Diferența','Observații'];
+ var COL=(window.SQ&&window.SQ.col)||{};
+ function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+ function table(head,rows,n){var h='<table class="gs"><thead><tr><th></th>'+head.map(function(x){return '<th>'+esc(x)+'</th>'}).join('')+'</tr></thead><tbody>';
+  rows.slice(0,n).forEach(function(r,i){h+='<tr><td class="rn">'+(i+2)+'</td>'+r.map(function(c){return '<td>'+esc(c)+'</td>'}).join('')+'</tr>';});return h+'</tbody></table>';}
+ var P=(window.SQ&&window.SQ.rows)||[];
+ var total=P.length||64, done=false;
+ function staticRows(){return P.slice().sort(function(a,b){return a[3]<b[3]?-1:a[3]>b[3]?1:a[0]<b[0]?-1:a[0]>b[0]?1:a[1]-b[1]}).map(function(a){return [a[3],a[0],'Individuală (neasistat)',a[6],a[2],a[4],a[5],a[5]-a[4],a[7]]});}
+ function status(n){var el=$('gsst');if(n>=total){el.className='st ok';el.textContent='✓ Foaia conține toate cele '+total+' de rânduri.';}else{el.className='st warn';el.textContent='Foaia conține acum '+n+' din cele '+total+' de rânduri pregătite. Setul complet este disponibil mai sus, ca fișier CSV.';}}
+ function fallback(){if(done)return;done=true;var r=staticRows();$('gsprev').innerHTML=table(HEAD,r,8);$('gscap').textContent='Previzualizare din setul pregătit (foaia live nu a putut fi citită acum): primele 8 din '+r.length+' rânduri.';var el=$('gsst');el.className='st warn';el.textContent='Nu am putut citi foaia live. Deschide linkul de mai sus.';}
+ window.sqSheet=function(d){try{var cols=d.table.cols.map(function(c){return c.label||''});var rows=d.table.rows.map(function(r){return (r.c||[]).map(function(c){return c?(c.f!=null?c.f:(c.v!=null?c.v:'')):''})});
+  done=true;$('gsprev').innerHTML=table(cols,rows,8);$('gscap').textContent='Previzualizare live din foaia Google: primele 8 din '+rows.length+' rânduri.';status(rows.length);}catch(e){fallback();}};
+ var s=document.createElement('script');s.src='https://docs.google.com/spreadsheets/d/'+ID+'/gviz/tq?tqx=out:json;responseHandler:sqSheet&sheet=Sheet1&headers=1&_='+Date.now();s.onerror=fallback;(document.head||document.body).appendChild(s);
+ setTimeout(fallback,8000);
+ $('gscopy').addEventListener('click',function(){var b=$('gscopy');function ok(){b.textContent='Copiat ✓';setTimeout(function(){b.textContent='Copiază linkul'},1800)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(LINK).then(ok,function(){});}else{ok();}});
+ var by={};P.forEach(function(a){(by[a[0]]=by[a[0]]||[]).push(a)});
+ $('gstxt').textContent=total+' de rânduri: 4 persoane × 4 chestionare × 4 aplicări, între 1 octombrie și 12 noiembrie 2026 (date demonstrative).';
+ $('gssum').innerHTML=Object.keys(by).map(function(n){return '<span style="--c:'+(COL[n]||'#1F5C55')+'">'+n+': '+by[n].length+' rânduri</span>'}).join('');
+})();
 </script></body></html>
