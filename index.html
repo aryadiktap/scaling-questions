@@ -1,19 +1,80 @@
-<!DOCTYPE html>
-<html lang="ro"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><html lang="ro"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Scaling Questions — Master NLP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#EDE8DC;color:#1F1B14;font:18px/1.5 Georgia,serif}
-.w{max-width:34rem;margin:0 auto;padding:2rem 1rem}
-h1{font-size:1.8rem;margin:0 0 .4rem}
-p{color:#6B6558;margin:0 0 1.5rem}
-a{display:block;background:#254F4A;color:#fff;text-decoration:none;padding:1.1rem;border-radius:8px;margin-bottom:.8rem;font:600 1.05rem system-ui,sans-serif;text-align:center}
-a.alt{background:#FAF7EF;color:#254F4A;border:1px solid #254F4A}
-</style></head><body><div class="w">
-<h1>Scaling Questions</h1>
-<p>Master NLP — fișe de evaluare și evoluție.</p>
-<a href="pe-scurt.html">Pe scurt: rezultatele într-o privire</a>
-<a class="alt" href="fise-completate.html">Fișele completate și evoluția</a>
-<a class="alt" href="fisa-individuala.html">Completez fișa individuală</a>
-<a class="alt" href="fisa-asistata.html">Completez fișa asistată</a>
-<a class="alt" href="manual.html">Manual de utilizare</a>
-</div></body></html>
+:root{--ink:#12263A;--paper:#F5F8F7;--line:#D3DCDF;--teal:#1F5C55;--soft:#E3EEEB;--mut:#4E5D6B;--amb:#F2A33A}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif}
+.hero{background:var(--ink);color:#fff;padding:2.2rem 1rem 2.6rem}
+.hi{max-width:62rem;margin:0 auto}
+.eb{font-weight:600;color:#9FD3C7}
+h1{font:800 clamp(2.5rem,9vw,5.4rem)/1 "Bricolage Grotesque",Inter,system-ui;letter-spacing:-.03em;margin:.3rem 0 .7rem}
+.hero p.l{max-width:38rem;color:#D4E0EA;font-size:1.12rem}
+.rl{position:relative;height:5.2rem;margin:2rem .4rem .6rem;max-width:44rem}
+.rl .ln{position:absolute;left:0;right:0;top:2rem;height:6px;border-radius:3px;background:#fff}
+.rl .tk{position:absolute;top:1.75rem;width:3px;height:1.2rem;background:#fff}
+.rl .nm{position:absolute;top:3.3rem;transform:translateX(-50%);font-weight:700;color:#C9D8E4}
+.rl .mk{position:absolute;top:1.1rem;width:2.4rem;height:2.4rem;margin-left:-1.2rem;border-radius:50%;background:var(--amb);border:4px solid var(--ink);box-shadow:0 0 0 3px var(--amb);left:78%;animation:climb 2.6s .3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes climb{from{left:28%}to{left:78%}}
+.cta{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.4rem}
+.b1,.b2{min-height:54px;padding:0 1.4rem;border-radius:999px;font:700 1.02rem Inter,system-ui;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;cursor:pointer;border:0}
+.b1{background:var(--amb);color:#1b1206}.b1:hover{background:#FFB752}
+.b2{background:transparent;color:#fff;border:2px solid #fff}.b2:hover{background:rgba(255,255,255,.14)}
+.w{max-width:62rem;margin:0 auto;padding:2rem 1rem 4rem}
+h2{font:800 clamp(1.5rem,5vw,2.1rem)/1.15 "Bricolage Grotesque",Inter,system-ui;margin-bottom:.35rem}
+.sub{color:var(--mut);margin-bottom:1rem}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.6rem;margin-bottom:2.4rem}
+.st div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.8rem}
+.st b{font:800 2rem/1 "Bricolage Grotesque",Inter;color:var(--teal);display:block}
+.st span{font-size:.92rem;color:var(--mut)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.6rem;margin-bottom:2.4rem;list-style:none}
+.steps li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.8rem}
+.steps li b{display:flex;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--teal);color:#fff;align-items:center;justify-content:center;font:800 1.1rem Inter;margin-bottom:.4rem}
+.steps li.b b{background:#7B8794}.steps li.a b{background:#14532D}
+.steps li span{font-weight:700;display:block;line-height:1.25}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.8rem}
+.t{display:block;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-left:8px solid var(--c,var(--teal));border-radius:12px;padding:1rem;min-height:6.4rem}
+.t:hover{background:var(--soft)}
+.t b{display:block;font:800 1.2rem "Bricolage Grotesque",Inter;color:var(--ink)}
+.t span{color:var(--mut);font-size:.95rem}
+.t.main{--c:#E8932B}
+.pp{display:flex;gap:.4rem;margin-top:.4rem}.pp i{width:.8rem;height:.8rem;border-radius:3px}
+.foot{margin-top:2rem;color:var(--mut);font-size:.9rem}
+:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.rl .mk{animation:none}}
+</style><style id="sqnav-css">.sqnav{position:sticky;top:0;z-index:100;height:44px;display:flex;align-items:center;gap:.3rem;padding:0 .7rem;background:#12263A;overflow-x:auto;font:600 .85rem/1 system-ui,-apple-system,sans-serif}.sqnav a{color:#DDE7F0;text-decoration:none;padding:.55rem .75rem;border-radius:999px;white-space:nowrap;display:inline-flex;align-items:center;min-height:32px}.sqnav a:hover{background:rgba(255,255,255,.14)}.sqnav a[aria-current=page]{background:#fff;color:#12263A}.sqnav a.h{font-family:Georgia,serif;font-weight:700;color:#fff;margin-right:.3rem}.sqnav a:focus-visible{outline:2px solid #F2A33A;outline-offset:1px}</style></head><body><nav class="sqnav" aria-label="Navigare principală"><a class="h" href="index.html">Scaling Questions</a><a href="index.html" aria-current="page">Acasă</a><a href="pe-scurt.html">Pe scurt</a><a href="fise-completate.html">Fișe</a><a href="manual.html">Manual cu voce</a><a href="modele.html">4 modele</a></nav>
+<header class="hero"><div class="hi"><p class="eb">Master NLP</p><h1>Scaling Questions</h1>
+<p class="l">Un număr de la 0 la 10, înainte și după un exercițiu. Repetat la două săptămâni. Aici vezi cum se aplică, cum arată rezultatele și cum e construit sistemul.</p>
+<div class="rl" id="rl" aria-hidden="true"></div>
+<div class="cta"><a class="b1" href="manual.html">Începe cu manualul cu voce</a><button class="b2" id="vo" type="button">▶ Ascultă introducerea</button><a class="b2" href="pe-scurt.html">Vezi rezultatele pe scurt</a></div></div></header>
+<main class="w">
+<h2>Rezultatul, într-o privire</h2><p class="sub">Date demonstrative, aceleași în toate paginile.</p><div class="st" id="kp"><div><b>16 / 16</b><span>chestionare care au ajuns mai sus</span></div><div><b>4 × 4 × 4</b><span>persoane × chestionare × aplicări</span></div></div>
+<h2>Metoda, în cinci pași</h2><p class="sub">Aceiași la fiecare aplicare.</p>
+<ol class="steps"><li><b>1</b><span>Alegi tema și scala</span></li><li class="b"><b>2</b><span>Scor înainte</span></li><li><b>3</b><span>Două tehnici NLP</span></li><li class="a"><b>4</b><span>Scor după</span></li><li><b>5</b><span>Sinteza și salvarea</span></li></ol>
+<h2>Toate paginile</h2><p class="sub">Aceleași culori și aceeași bară de navigare peste tot.</p>
+<div class="tiles">
+<a class="t main" href="manual.html"><b>Manual cu voce</b><span>12 pași cu schiță și voce. Redă tot, de la cap la coadă.</span></a>
+<a class="t" href="pe-scurt.html"><b>Pe scurt</b><span>Harta celor 64 de scoruri, calendar, structură.</span></a>
+<a class="t" href="fise-completate.html"><b>Fișe completate</b><span>Grafic pe persoană și toate întrebările.<span class="pp"><i style="background:#2E7D52"></i><i style="background:#2460A7"></i><i style="background:#7340B5"></i><i style="background:#D05020"></i></span></span></a>
+<a class="t main" href="modele.html"><b>4 modele de prezentare</b><span>Aceleași date, patru stiluri. Alege unul.</span></a>
+<a class="t" href="fisa-individuala.html"><b>Fișa individuală</b><span>Completezi singur, cu cronometru.</span></a>
+<a class="t" href="fisa-asistata.html"><b>Fișa asistată</b><span>Cu facilitator.</span></a>
+<a class="t" href="teorie.html"><b>Teorie</b><span>Steve de Shazer și cadrul pentru Master.</span></a>
+<a class="t" href="https://docs.google.com/spreadsheets/d/1tpjzIU1b2Uq2igwAHUnbVU86tSvgdGxzzeMcuPUuNs4/edit"><b>Foaia Google</b><span>Baza de date a evaluărilor.</span></a>
+</div>
+<p class="foot">Vocea din manual este generată cu ElevenLabs. Date demonstrative.</p></main>
+<script src="data.js"></script><script>
+(function(){
+ var rl='<div class="ln"></div>';for(var v=0;v<=10;v++){rl+='<span class="tk" style="left:'+(v*10)+'%"></span>'+(v%5===0?'<span class="nm" style="left:'+(v*10)+'%">'+v+'</span>':'');}
+ document.getElementById('rl').innerHTML=rl+'<span class="mk"></span>';
+ var f1=function(n){return (Math.round(n*10)/10).toString().replace('.',',')};
+ if(window.SQ){var R=window.SQ.rows,up=R.filter(function(r){return r[5]>r[4]}).length,G={};R.forEach(function(r){var k=r[0]+r[1];(G[k]=G[k]||[]).push(r)});
+  var gs=Object.keys(G).map(function(k){var g=G[k].sort(function(a,b){return a[2]-b[2]});return g[g.length-1][5]-g[0][4]});
+  var m=gs.reduce(function(a,b){return a+b},0)/gs.length;
+  document.getElementById('kp').innerHTML='<div><b>'+gs.filter(function(x){return x>0}).length+' / '+gs.length+'</b><span>chestionare care au ajuns mai sus decât au pornit</span></div><div><b>+'+f1(m)+'</b><span>puncte, creștere medie pe chestionar</span></div><div><b>4 × 4 × 4</b><span>persoane × chestionare × aplicări</span></div><div><b>2 săpt.</b><span>între aplicări, din 1 oct până în 12 nov</span></div>';}
+ var A=new Audio(),b=document.getElementById('vo');
+ b.addEventListener('click',function(){if(!A.paused){A.pause();b.textContent='▶ Ascultă introducerea';return;}A.src='audio/01-intro.mp3';A.play().catch(function(){});b.textContent='❚❚ Pauză';});
+ A.onended=function(){b.textContent='▶ Ascultă introducerea'};
+})();
+</script></body></html>
