@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="ro"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Model 4 · Scara — Scaling Questions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#E8EFF7;--ink:#1B2A41;--mut:#5A6B84;--c:#2E7D52}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:18px/1.55 Nunito,system-ui,sans-serif}
+.w{max-width:72rem;margin:0 auto;padding:1.4rem 1rem 4rem}
+.k{font-weight:800;color:var(--c)}
+h1{font:900 clamp(2rem,6.5vw,3.6rem)/1.05 Nunito,system-ui;letter-spacing:-.02em;margin:.2rem 0 .5rem}
+.sub{color:var(--mut);max-width:38rem;margin-bottom:1.1rem}
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.3rem}
+.tabs button{min-height:48px;padding:0 1.2rem;border-radius:999px;border:3px solid var(--p);background:#fff;color:var(--ink);font:800 1rem Nunito,system-ui;cursor:pointer;display:inline-flex;align-items:center;gap:.5rem}
+.tabs button i{width:.8rem;height:.8rem;border-radius:50%;background:var(--p)}
+.tabs button[aria-selected=true]{background:var(--p);color:#fff}.tabs button[aria-selected=true] i{background:#fff}
+.hero{background:var(--c);color:#fff;border-radius:22px;padding:1.2rem 1.4rem;display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap;margin-bottom:1.2rem}
+.hero b{font:900 clamp(3rem,11vw,5.5rem)/1}
+.hero p{font-size:1.15rem;font-weight:700;max-width:24rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(20rem,1fr));gap:1rem}
+.lad{background:#fff;border-radius:22px;padding:1rem 1rem 1.1rem;box-shadow:0 2px 0 rgba(27,42,65,.08)}
+.lad h3{font:900 1.2rem/1.2 Nunito,system-ui;margin-bottom:.1rem}
+.lad .g{color:var(--c);font-weight:900;margin-bottom:.3rem}
+.lad svg{width:100%;height:auto;display:block}
+.tl{list-style:none;margin-top:.5rem;border-top:3px dotted #CBD6E6}
+.tl li{display:grid;grid-template-columns:3.6rem 1fr;gap:.5rem;padding:.4rem 0;font-size:.95rem}
+.tl b{color:var(--c)}
+.tl span{color:#2B3C57}
+.foot{margin-top:1.4rem;color:var(--mut);font-size:.92rem}
+:focus-visible{outline:3px solid #1B2A41;outline-offset:2px}
+</style><style id="sqnav-css">.sqnav{position:sticky;top:0;z-index:100;height:44px;display:flex;align-items:center;gap:.3rem;padding:0 .7rem;background:#12263A;overflow-x:auto;font:600 .85rem/1 system-ui,-apple-system,sans-serif}.sqnav a{color:#DDE7F0;text-decoration:none;padding:.55rem .75rem;border-radius:999px;white-space:nowrap;display:inline-flex;align-items:center;min-height:32px}.sqnav a:hover{background:rgba(255,255,255,.14)}.sqnav a[aria-current=page]{background:#fff;color:#12263A}.sqnav a.h{font-family:Georgia,serif;font-weight:700;color:#fff;margin-right:.3rem}.sqnav a:focus-visible{outline:2px solid #F2A33A;outline-offset:1px}</style></head><body><nav class="sqnav" aria-label="Navigare principală"><a class="h" href="index.html">Scaling Questions</a><a href="index.html">Acasă</a><a href="pe-scurt.html">Pe scurt</a><a href="fise-completate.html">Fișe</a><a href="manual.html">Manual cu voce</a><a href="modele.html" aria-current="page">4 modele</a></nav><div class="w">
+<p class="k">Model 4 · Scara</p><h1>Fiecare persoană urcă o scară.</h1>
+<p class="sub">Alege o persoană. Fiecare chestionar este o scară de la 0 la 10, iar fiecare bară este o aplicare. Sub scară vezi ce s-a schimbat la fiecare pas.</p>
+<div class="tabs" id="tabs" role="tablist" aria-label="Persoane"></div>
+<div class="hero" id="hero"></div>
+<div class="grid" id="grid"></div>
+<p class="foot">Date demonstrative · aceleași 64 de evaluări ca în toate celelalte modele.</p>
+</div><script src="data.js"></script><script>
+const SQ=window.SQ, $=id=>document.getElementById(id);
+const R=SQ.rows.map(a=>({n:a[0],ti:a[1],ev:a[2],d:a[3],pre:a[4],post:a[5],t:a[6],s:a[7]}));
+const f1=n=>(Math.round(n*10)/10).toString().replace('.',',');
+const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
+const MON=['ian','feb','mar','apr','mai','iun','iul','aug','sep','oct','nov','dec'];
+const dm=s=>{const p=s.split('-');return (+p[2])+' '+MON[+p[1]-1]};
+const G={};R.forEach(r=>{const k=r.n+'|'+r.ti;(G[k]=G[k]||[]).push(r)});
+const GL=Object.values(G).map(g=>g.sort((a,b)=>a.ev-b.ev));
+const gain=g=>g[g.length-1].post-g[0].pre;
+
+let cur=SQ.persons[0];
+function ladder(g,c){
+ const W=260,H=250,L=34,Rr=34,T=22,B=30,pw=W-L-Rr,ph=H-T-B,bw=34;
+ const Y=v=>T+ph*(1-v/10), X=i=>L+pw*(i+.5)/g.length;
+ let s='<line x1="'+L+'" x2="'+L+'" y1="'+Y(10)+'" y2="'+Y(0)+'" stroke="#9FB0C8" stroke-width="4" stroke-linecap="round"/><line x1="'+(W-Rr)+'" x2="'+(W-Rr)+'" y1="'+Y(10)+'" y2="'+Y(0)+'" stroke="#9FB0C8" stroke-width="4" stroke-linecap="round"/>';
+ for(let v=0;v<=10;v++){s+='<line x1="'+L+'" x2="'+(W-Rr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#D5DFEC" stroke-width="'+(v%5===0?3:2)+'"/>'+(v%5===0?'<text x="'+(L-8)+'" y="'+(Y(v)+5)+'" font-size="14" font-weight="800" fill="#5A6B84" text-anchor="end">'+v+'</text>':'');}
+ g.forEach((r,i)=>{
+  if(i<g.length-1) s+='<path d="M'+(X(i)+bw/2)+','+Y(r.post)+' L'+(X(i+1)-bw/2)+','+Y(g[i+1].pre)+'" stroke="'+c+'" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 8"/>';
+  s+='<rect x="'+(X(i)-bw/2)+'" y="'+Y(r.post)+'" width="'+bw+'" height="'+(Y(r.pre)-Y(r.post))+'" rx="12" fill="'+c+'"/>'+
+     '<text x="'+X(i)+'" y="'+(Y(r.post)-7)+'" font-size="16" font-weight="900" fill="'+c+'" text-anchor="middle">'+r.post+'</text>'+
+     '<text x="'+X(i)+'" y="'+(H-8)+'" font-size="12" font-weight="800" fill="#5A6B84" text-anchor="middle">'+dm(r.d)+'</text>';});
+ const last=g[g.length-1];
+ s+='<circle cx="'+(W-Rr+2)+'" cy="'+Y(last.post)+'" r="0" fill="'+c+'"/>';
+ return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Scara chestionarului">'+s+'</svg>';
+}
+function render(){
+ const c=SQ.col[cur]; document.documentElement.style.setProperty('--c',c);
+ const gs=GL.filter(g=>g[0].n===cur), s=avg(gs.map(g=>g[0].pre)), e=avg(gs.map(g=>g[g.length-1].post));
+ $('tabs').innerHTML=SQ.persons.map(p=>'<button type="button" role="tab" data-p="'+p+'" style="--p:'+SQ.col[p]+'" aria-selected="'+(p===cur)+'"><i></i>'+p+'</button>').join('');
+ $('hero').innerHTML='<b>+'+f1(e-s)+'</b><p>'+cur+' a urcat, în medie, de la '+f1(s)+' la '+f1(e)+' pe scara de la 0 la 10, la cele patru chestionare.</p>';
+ $('grid').innerHTML=gs.map(g=>'<article class="lad"><h3>'+g[0].t+'</h3><div class="g">+'+gain(g)+' puncte · '+g[0].pre+' → '+g[g.length-1].post+'</div>'+ladder(g,c)+
+   '<ul class="tl">'+g.map(r=>'<li><b>'+dm(r.d)+'</b><span>'+r.pre+' → '+r.post+' · '+r.s+'</span></li>').join('')+'</ul></article>').join('');
+}
+$('tabs').addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('button');if(!b)return;cur=b.dataset.p;render();});
+render();
+</script></body></html>
