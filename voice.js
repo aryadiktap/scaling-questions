@@ -21,7 +21,7 @@ function roVoice(){try{var vs=w.speechSynthesis.getVoices()||[];for(var i=0;i<vs
 function note(m){if(dk.nt)dk.nt.textContent=m||'';}
 function speak(text,done){var ss=w.speechSynthesis;if(!ss||!w.SpeechSynthesisUtterance){note('Acest browser nu are voce integrată. Folosește segmentele cu voce ElevenLabs.');setTimeout(done,0);return;}
  try{ss.cancel();}catch(e){}
- var u=new w.SpeechSynthesisUtterance(text);u.lang='ro-RO';var v=roVoice();if(v){u.voice=v;note('');}else{note('Nu am găsit o voce în română în acest browser; citirea poate suna ciudat.');}
+ var u=new w.SpeechSynthesisUtterance(String(text).replace(/\bN\.?L\.?P\b/g,'ne le pe'));u.lang='ro-RO';var v=roVoice();if(v){u.voice=v;note('');}else{note('Nu am găsit o voce în română în acest browser; citirea poate suna ciudat.');}
  u.rate=S.rate;u.onend=done;u.onerror=done;ss.speak(u);}
 function cancelTTS(){try{if(w.speechSynthesis)w.speechSynthesis.cancel();}catch(e){}}
 function mark(el){if(S.prevEl&&S.prevEl!==el&&S.prevEl.classList)S.prevEl.classList.remove('sqv-now');if(el&&el.classList)el.classList.add('sqv-now');}
