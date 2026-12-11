@@ -1,397 +1,156 @@
 <!DOCTYPE html>
-<html lang="ro">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Manual de utilizare — Scaling Questions</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..800,0..100&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<html lang="ro"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manual cu voce — Scaling Questions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --paper:#FAF7EF;--page-bg:#EDE8DC;--ink:#1F1B14;--muted:#6B6558;
-  --rule:#D6CFBF;--rule-s:#B8B0A0;--primary:#254F4A;--ph:#1D403C;
-  --soft:#E4EBE8;--accent:#C34A24;--accent-soft:#F5E3D9;
-  --font-d:'Fraunces',Georgia,serif;--font-b:'Inter',-apple-system,sans-serif;
-}
+:root{--ink:#12263A;--paper:#F5F8F7;--line:#D3DCDF;--teal:#1F5C55;--soft:#E3EEEB;--amber:#E8932B;--green:#14532D;--muted:#4E5D6B}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{background:var(--page-bg);color:var(--ink);font-family:var(--font-b);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
-body{padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-.wrap{max-width:48rem;margin:0 auto;padding:2.5rem 1.25rem 6rem}
-@media(max-width:600px){.wrap{padding:1rem .75rem 5rem}}
-
-/* nav */
-.back{display:inline-flex;align-items:center;gap:.4rem;font-size:.875rem;font-weight:500;color:var(--primary);text-decoration:none;padding:.4rem .9rem;border:1px solid var(--primary);border-radius:999px;background:var(--soft);margin-bottom:2rem}
-.back:hover{background:var(--primary);color:var(--paper)}
-
-/* hero */
-.hero{background:var(--paper);border:1px solid var(--rule);padding:3rem 2.5rem 2.5rem;margin-bottom:1.5rem}
-@media(max-width:600px){.hero{padding:1.75rem 1.25rem}}
-.eyebrow{font-size:.8125rem;font-weight:600;letter-spacing:.08em;color:var(--muted);margin-bottom:.75rem}
-.hero h1{font-family:var(--font-d);font-variation-settings:'SOFT' 20,'opsz' 60,'wght' 500;font-size:clamp(2rem,6vw,2.75rem);line-height:1.05;color:var(--primary);margin-bottom:.75rem}
-.hero .sub{font-family:var(--font-d);font-variation-settings:'SOFT' 40,'opsz' 24,'wght' 400;font-style:italic;font-size:1.0625rem;color:var(--muted);max-width:36rem}
-.toc{margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:.5rem}
-.toc a{font-size:.8125rem;font-weight:500;color:var(--primary);text-decoration:none;padding:.3rem .75rem;border:1px solid var(--primary);border-radius:999px}
-.toc a:hover{background:var(--primary);color:var(--paper)}
-
-/* cards */
-.card{background:var(--paper);border:1px solid var(--rule);padding:2.5rem 2rem;margin-bottom:1.25rem}
-@media(max-width:600px){.card{padding:1.5rem 1rem}}
-.card h2{font-family:var(--font-d);font-variation-settings:'SOFT' 20,'opsz' 36,'wght' 500;font-size:1.625rem;color:var(--primary);margin-bottom:.25rem}
-.card .lead{color:var(--muted);font-size:.9375rem;margin-bottom:1.5rem;line-height:1.5}
-.card h3{font-family:var(--font-d);font-variation-settings:'SOFT' 20,'opsz' 24,'wght' 500;font-size:1.125rem;color:var(--ink);margin:1.5rem 0 .5rem}
-.card p{font-size:.9375rem;color:var(--ink);margin-bottom:.75rem;line-height:1.65}
-.card ul,.card ol{padding-left:1.25rem;margin:.5rem 0 .75rem}
-.card li{font-size:.9375rem;margin-bottom:.4rem;line-height:1.6}
-.card strong{color:var(--primary)}
-
-/* quote */
-.quote{border-left:3px solid var(--primary);padding:.5rem 0 .5rem 1.25rem;margin:1.25rem 0;font-family:var(--font-d);font-variation-settings:'SOFT' 60,'opsz' 22,'wght' 400;font-style:italic;font-size:1.0625rem;color:var(--ink);line-height:1.45}
-.quote cite{display:block;font-size:.8125rem;font-style:normal;color:var(--muted);margin-top:.4rem}
-
-/* steps */
-.steps{display:flex;flex-direction:column;gap:0;margin:1.25rem 0}
-.step-row{display:grid;grid-template-columns:3rem 1fr;gap:1rem;padding:1.25rem 0;border-bottom:1px dotted var(--rule);align-items:start}
-.step-row:last-child{border-bottom:none}
-.step-num{font-family:var(--font-d);font-variation-settings:'SOFT' 20,'opsz' 60,'wght' 400;font-size:2.5rem;color:var(--primary);line-height:1}
-.step-body h4{font-weight:600;font-size:.9375rem;margin-bottom:.35rem;color:var(--ink)}
-.step-body p{font-size:.875rem;color:var(--muted);margin:0;line-height:1.55}
-.step-body .q-example{font-style:italic;color:var(--primary);font-size:.875rem;margin-top:.4rem}
-
-/* scale visual */
-.scale-vis{margin:1.25rem 0;position:relative}
-.scale-track{height:12px;background:linear-gradient(to right,#E8E4DC,var(--primary));border-radius:999px;position:relative}
-.scale-labels{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted);margin-top:.4rem;padding:0 .2rem}
-.scale-markers{display:flex;justify-content:space-between;margin-bottom:.4rem}
-.scale-markers span{font-size:.75rem;color:var(--muted);width:1.5rem;text-align:center}
-.scale-example{display:flex;gap:1rem;margin-top:1rem;flex-wrap:wrap}
-.scale-ex-box{flex:1;min-width:12rem;background:var(--page-bg);border:1px solid var(--rule);padding:.875rem 1rem;font-size:.8125rem}
-.scale-ex-box .n{font-family:var(--font-d);font-size:2rem;color:var(--primary);line-height:1;margin-bottom:.25rem}
-.scale-ex-box p{color:var(--muted);margin:0;line-height:1.5}
-
-/* diff visual */
-.diff-vis{display:flex;align-items:center;gap:1rem;margin:1.25rem 0;flex-wrap:wrap}
-.diff-score{font-family:var(--font-d);font-variation-settings:'SOFT' 20,'opsz' 72,'wght' 400;font-size:4rem;line-height:1;color:var(--ink)}
-.diff-score.after{color:var(--primary)}
-.diff-arrow{font-size:2rem;color:var(--muted)}
-.diff-change{font-family:var(--font-d);font-size:2.5rem;color:var(--accent);line-height:1}
-.diff-label{font-size:.75rem;color:var(--muted);letter-spacing:.05em;margin-top:.2rem}
-
-/* chips */
-.chip-row{display:flex;flex-wrap:wrap;gap:.4rem;margin:.75rem 0}
-.chip{font-size:.8rem;font-weight:500;padding:.25rem .7rem;border-radius:999px;background:var(--soft);color:var(--primary);border:1px solid var(--rule-s)}
-
-/* tip box */
-.tip{background:var(--accent-soft);border-left:3px solid var(--accent);padding:.875rem 1.1rem;margin:1.25rem 0;font-size:.875rem;color:var(--ink);line-height:1.6}
-.tip strong{color:var(--accent)}
-
-/* flow diagram */
-.flow{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin:1.25rem 0;justify-content:center}
-.flow-box{background:var(--soft);border:1.5px solid var(--primary);padding:.6rem 1rem;border-radius:8px;font-size:.8125rem;font-weight:600;color:var(--primary);text-align:center;min-width:7rem}
-.flow-arr{font-size:1.25rem;color:var(--muted)}
-
-/* CTA */
-.cta-row{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.75rem}
-.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.65rem 1.4rem;border-radius:999px;font-size:.9rem;font-weight:600;text-decoration:none;transition:background .15s,color .15s}
-.btn-primary{background:var(--primary);color:var(--paper)}
-.btn-primary:hover{background:var(--ph)}
-.btn-outline{background:transparent;color:var(--primary);border:1.5px solid var(--primary)}
-.btn-outline:hover{background:var(--primary);color:var(--paper)}
-</style>
-</head>
-<body>
+body{background:var(--paper);color:var(--ink);font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:60rem;margin:0 auto;padding:1.4rem 1rem 8rem}
+.hero{padding:1.2rem 0 1.6rem}
+.eyebrow{font-weight:600;color:var(--teal);font-size:.95rem;margin-bottom:.4rem}
+h1{font:800 clamp(2.1rem,7vw,3.5rem)/1.04 "Bricolage Grotesque",Inter,system-ui,sans-serif;letter-spacing:-.02em;max-width:18ch}
+.lead{max-width:40rem;color:var(--muted);margin:.8rem 0 1.2rem;font-size:1.08rem}
+.cta{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center}
+.big{min-height:56px;padding:0 1.5rem;border:0;border-radius:999px;background:var(--teal);color:#fff;font:700 1.05rem Inter,system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:.6rem}
+.big:hover{background:#174842}
+.note{font-size:.88rem;color:var(--muted)}
+.gh{margin:2.2rem 0 1rem 2.2rem}
+.gh h2{font:800 clamp(1.4rem,4.5vw,1.9rem)/1.15 "Bricolage Grotesque",Inter,system-ui,sans-serif}
+.gh p{color:var(--muted)}
+.guide{position:relative;padding-left:2.2rem}
+.guide::before{content:"";position:absolute;left:.6rem;top:.4rem;bottom:.4rem;width:4px;border-radius:4px;background:linear-gradient(var(--teal),#B7CCC7)}
+.card{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.1rem;margin:0 0 1.1rem;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:1.2rem;align-items:center;scroll-margin-top:60px}
+.card::before{content:"";position:absolute;left:-1.95rem;top:1.7rem;width:1rem;height:1rem;border-radius:50%;background:#fff;border:4px solid var(--teal)}
+.card.playing{border-color:var(--amber);box-shadow:0 0 0 4px rgba(232,147,43,.22)}
+.card.playing::before{background:var(--amber);border-color:var(--amber)}
+.card.done::before{background:var(--teal)}
+.sk{width:100%;height:auto;display:block;background:#F2F7F6;border-radius:12px}
+.chip{display:inline-block;font-weight:700;font-size:.82rem;padding:.2rem .7rem;border-radius:7px;margin-bottom:.45rem}
+.chip.seq{background:var(--ink);color:#fff}.chip.alt{background:var(--soft);color:var(--teal)}
+h3{font:700 clamp(1.3rem,4vw,1.6rem)/1.2 "Bricolage Grotesque",Inter,system-ui,sans-serif;margin-bottom:.5rem}
+.tx{color:#223445;font-size:1.02rem;max-width:34rem}
+.tx span{border-radius:5px;padding:.05em .08em;transition:background .25s}
+.tx span.now{background:#FCE4BC}
+.do{list-style:none;margin:.7rem 0 .3rem}
+.do li{margin:.25rem 0;font-weight:600}
+.do li::before{content:"";display:inline-block;width:.9rem;height:.9rem;border:2.5px solid var(--teal);border-radius:4px;margin-right:.6rem;vertical-align:-.12rem}
+.pr{display:flex;align-items:center;gap:.8rem;margin-top:.9rem}
+.pl{min-height:48px;padding:0 1.15rem;border:0;border-radius:999px;background:var(--teal);color:#fff;font:700 1rem Inter,system-ui,sans-serif;display:inline-flex;align-items:center;gap:.55rem;cursor:pointer;flex:none}
+.pl:hover{background:#174842}
+.pl .ic{width:0;height:0;border-left:11px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.card.playing .pl{background:var(--amber);color:#1b1206}
+.card.playing .pl .ic{width:12px;height:14px;border:0;border-left:4px solid #1b1206;border-right:4px solid #1b1206}
+.pb{flex:1;height:9px;border-radius:6px;background:#E0E8E9;overflow:hidden;min-width:3rem}
+.pb span{display:block;height:100%;width:0;background:var(--amber)}
+.tm{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums;flex:none}
+.lk{margin-top:.8rem;display:flex;gap:.5rem;flex-wrap:wrap}
+.lk a{color:var(--teal);font-weight:700;font-size:.92rem;border:2px solid var(--teal);border-radius:999px;padding:.4rem .9rem;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+.lk a:hover{background:var(--teal);color:#fff}
+.dock{position:fixed;left:50%;bottom:.8rem;transform:translateX(-50%);z-index:90;background:var(--ink);color:#fff;border-radius:999px;padding:.4rem .5rem .4rem 1.1rem;display:flex;align-items:center;gap:.4rem;max-width:calc(100vw - 1rem);box-shadow:0 8px 28px rgba(0,0,0,.28)}
+.dock[hidden]{display:none}
+.dock .tt{font-weight:600;font-size:.9rem;max-width:12rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-right:.4rem}
+.dock button{min-width:44px;min-height:44px;border:0;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font:700 .95rem system-ui;cursor:pointer}
+.dock button:hover{background:rgba(255,255,255,.28)}
+.foot{margin-top:2.4rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+.foot a{color:var(--teal);font-weight:600}
+:focus-visible{outline:3px solid #F2A33A;outline-offset:2px}
+@media(max-width:700px){.card{grid-template-columns:1fr}.guide{padding-left:1.6rem}.gh{margin-left:1.6rem}.card::before{left:-1.55rem}.guide::before{left:.35rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style><style id="sqnav-css">.sqnav{position:sticky;top:0;z-index:100;height:44px;display:flex;align-items:center;gap:.3rem;padding:0 .7rem;background:#12263A;overflow-x:auto;font:600 .85rem/1 system-ui,-apple-system,sans-serif}.sqnav a{color:#DDE7F0;text-decoration:none;padding:.55rem .75rem;border-radius:999px;white-space:nowrap;display:inline-flex;align-items:center;min-height:32px}.sqnav a:hover{background:rgba(255,255,255,.14)}.sqnav a[aria-current=page]{background:#fff;color:#12263A}.sqnav a.h{font-family:Georgia,serif;font-weight:700;color:#fff;margin-right:.3rem}.sqnav a:focus-visible{outline:2px solid #F2A33A;outline-offset:1px}</style></head><body><nav class="sqnav" aria-label="Navigare principală"><a class="h" href="index.html">Scaling Questions</a><a href="index.html">Acasă</a><a href="pe-scurt.html">Pe scurt</a><a href="fise-completate.html">Fișe</a><a href="manual.html" aria-current="page">Manual cu voce</a><a href="modele.html">4 modele</a></nav>
 <div class="wrap">
-<a href="fise-completate.html" class="back">← Înapoi la fișe</a>
+<header class="hero">
+ <p class="eyebrow">Ghid tehnic cu voce și schițe</p>
+ <h1>Cum se aplică Scaling Questions</h1>
+ <p class="lead">Fiecare pas are o schiță, un text scurt și o voce care îl explică. Poți asculta un singur pas sau tot ghidul, de la cap la coadă.</p>
+ <div class="cta"><button class="big" id="all" type="button"><span aria-hidden="true">▶</span> Redă tot ghidul · circa 3.9 minute</button></div>
+ <p class="note" style="margin-top:.8rem">Voce generată cu ElevenLabs (Matilda, model multilingv). Textul se evidențiază în timp ce se aude.</p>
+</header>
+<main class="guide">
+<article class="card" id="s-intro" data-seg="intro">
+ <div class="art"><svg class="sk" viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><line x1="30" x2="290" y1="130" y2="130" stroke="#12263A" stroke-width="3" stroke-linecap="round"/><line x1="30" x2="30" y1="130" y2="140" stroke="#12263A" stroke-width="2"/><line x1="56" x2="56" y1="130" y2="136" stroke="#12263A" stroke-width="2"/><line x1="82" x2="82" y1="130" y2="136" stroke="#12263A" stroke-width="2"/><line x1="108" x2="108" y1="130" y2="136" stroke="#12263A" stroke-width="2"/><line x1="134" x2="134" y1="130" y2="136" stroke="#12263A" stroke-width="2"/><line x1="160" x2="160" y1="130" y2="140" stroke="#12263A" stroke-width="2"/><line x1="186" x2="186" y1="130" y2="136" stroke="#12263A" stroke-width="2"/><line x1="212" x2="212" y1="130" y2="136" stroke="#12263A" stroke-width="2"/><line x1="238" x2="238" y1="130" y2="136" stroke="#12263A" stroke-width="2"/><line x1="264" x2="264" y1="130" y2="136" stroke="#12263A" stroke-width="2"/><line x1="290" x2="290" y1="130" y2="140" stroke="#12263A" stroke-width="2"/><text x="30" y="157" font-size="14" font-weight="600" fill="#12263A" text-anchor="middle" font-family="system-ui,sans-serif">0</text><text x="160" y="157" font-size="14" font-weight="600" fill="#12263A" text-anchor="middle" font-family="system-ui,sans-serif">5</text><text x="290" y="157" font-size="14" font-weight="600" fill="#12263A" text-anchor="middle" font-family="system-ui,sans-serif">10</text><circle cx="108" cy="130" r="9" fill="#AEB9BE" stroke="#fff" stroke-width="3"/><text x="108" y="135" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="system-ui,sans-serif">3</text><circle cx="238" cy="130" r="11" fill="#1F5C55" stroke="#fff" stroke-width="3"/><text x="238" y="135" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="system-ui,sans-serif">8</text><path d="M108,112 Q173.0,40 238,112" fill="none" stroke="#E8932B" stroke-width="3" stroke-linecap="round"/><polygon points="238.0,112.0 228.6,108.7 235.7,102.3" fill="#E8932B"/><text x="173.0" y="46" font-size="22" font-weight="800" fill="#E8932B" text-anchor="middle" font-family="system-ui,sans-serif">+5</text><text x="108" y="176" font-size="12" font-weight="600" fill="#4E5D6B" text-anchor="middle" font-family="system-ui,sans-serif">înainte</text><text x="238" y="176" font-size="12" font-weight="600" fill="#1F5C55" text-anchor="middle" font-family="system-ui,sans-serif">după</text></svg></div>
+ <div class="body"><h3>Ce este Scaling Questions</h3><p class="tx" aria-live="off"><span>Bine ai venit la Scaling Questions.</span> <span>Este un sistem simplu care măsoară, pe o scală de la zero la zece, cât de mult s-a schimbat o stare după un exercițiu.</span> <span>Patru persoane, patru chestionare fiecare, aplicate la două săptămâni.</span> <span>Vei vedea cum arată fiecare pas, cum se aplică și unde se salvează rezultatele.</span> </p>
+ <div class="pr"><button class="pl" type="button" aria-pressed="false" aria-label="Ascultă: Ce este Scaling Questions"><span class="ic" aria-hidden="true"></span><span class="lbl">Ascultă</span></button><div class="pb" aria-hidden="true"><span></span></div><span class="tm">0:21</span></div><p class="lk"><a href="pe-scurt.html">Vezi rezultatele</a></p></div></article>
+<div class="gh"><h2>A. Cum aplici, în 5 pași</h2><p>Același drum la fiecare aplicare.</p></div><article class="card" id="s-pas1" data-seg="pas1">
+ <div class="art"><svg class="sk" viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><line x1="30" x2="290" y1="135" y2="135" stroke="#12263A" stroke-width="3" stroke-linecap="round"/><line x1="30" x2="30" y1="135" y2="145" stroke="#12263A" stroke-width="2"/><line x1="56" x2="56" y1="135" y2="141" stroke="#12263A" stroke-width="2"/><line x1="82" x2="82" y1="135" y2="141" stroke="#12263A" stroke-width="2"/><line x1="108" x2="108" y1="135" y2="141" stroke="#12263A" stroke-width="2"/><line x1="134" x2="134" y1="135" y2="141" stroke="#12263A" stroke-width="2"/><line x1="160" x2="160" y1="135" y2="145" stroke="#12263A" stroke-width="2"/><line x1="186" x2="186" y1="135" y2="141" stroke="#12263A" stroke-width="2"/><line x1="212" x2="212" y1="135" y2="141" stroke="#12263A" stroke-width="2"/><line x1="238" x2="238" y1="135" y2="141" stroke="#12263A" stroke-width="2"/><line x1="264" x2="264" y1="135" y2="141" stroke="#12263A" stroke-width="2"/><line x1="290" x2="290" y1="135" y2="145" stroke="#12263A" stroke-width="2"/><text x="30" y="162" font-size="14" font-weight="600" fill="#12263A" text-anchor="middle" font-family="system-ui,sans-serif">0</text><text x="160" y="162" font-size="14" font-weight="600" fill="#12263A" text-anchor="middle" font-family="system-ui,sans-serif">5</text><text x="290" y="162" font-size="14" font-weight="600" fill="#12263A" text-anchor="middle" font-family="system-ui,sans-serif">10</text><rect x="8" y="24" width="112" height="50" rx="10" fill="#E3EEEB" stroke="#1F5C55" stroke-width="2.5"/><text x="64" y="46" font-size="13" font-weight="600" fill="#12263A" text-anchor="middle" font-family="system-ui,sans-serif">0 = cel mai greu</text><text x="64" y="64" font-size="11" font-weight="500" fill="#4E5D6B" text-anchor="middle" font-family="system-ui,sans-serif">cum arată concret</text><line x1="64" y1="74" x2="30" y2="125" stroke="#1F5C55" stroke-width="2" stroke-dasharray="4 4"/><rect x="200" y="24" width="112" height="50" rx="10" fill="#E3EEEB" stroke="#1F5C55" stroke-width="2.5"/><text x="256" y="46" font-size="13" font-weight="600" fill="#12263A" text-anchor="middle" font-family="system-ui,sans-serif">10 = rezolvat</text><text x="256" y="64" font-size="11" font-weight="500" fill="#4E5D6B" text-anchor="middle" font-family="system-ui,sans-serif">cum arată concret</text><line x1="256" y1="74" x2="290" y2="125" stroke="#1F5C55" stroke-dasharray="4 4" stroke-width="2"/></svg></div>
+ <div class="body"><span class="chip seq">Pasul 1</span><h3>Alegi tema și definești scala</h3><p class="tx" aria-live="off"><span>Pasul unu: alegi tema și definești scala.</span> <span>Zero înseamnă cea mai grea formă a problemei.</span> <span>Zece înseamnă problema rezolvată.</span> <span>Scrie concret cum arată zero și cum arată zece, cu imagini și senzații.</span> <span>Aceeași scală rămâne valabilă la toate cele patru aplicări.</span> </p><ul class="do"><li>Scrie tema într-o frază</li><li>Descrie concret cum arată 0 și 10</li></ul>
+ <div class="pr"><button class="pl" type="button" aria-pressed="false" aria-label="Ascultă: Alegi tema și definești scala"><span class="ic" aria-hidden="true"></span><span class="lbl">Ascultă</span></button><div class="pb" aria-hidden="true"><span></span></div><span class="tm">0:20</span></div></div></article>
+<article class="card" id="s-pas2" data-seg="pas2">
+ <div class="art"><svg class="sk" viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><line x1="30" x2="290" y1="135" y2="135" stroke="#12263A" stroke-width="3" stroke-linecap="round"/><line x1="30" x2="30" y1="135" y2="145" stroke="#12263A" stroke-width="2"/><line x1="56" x2="56" y1="135" y2="141" stroke="#12263A" stroke-width="2"/><line x1="82" x2="82" y1="135" y2="141" stroke="#12263A" stroke-width="2"/><line x1="108" x2="108" y1="135" y2="141" stroke="#12263A" stroke-width="2"/><line x1="134" x2="134" y1="135" y2="141" stroke="#12263A" stroke-width="2"/><line x1="160" x2="160" y1="135" y2="145" stroke="#12263A" stroke-width="2"/><line x1="186" x2="186" y1="135" y2="141" stroke="#12263A" stroke-width="2"/><line x1="212" x2="212" y1="135" y2="141" stroke="#12263A" stroke-width="2"/><line x1="238" x2="238" y1="135" y2="141" stroke="#12263A" stroke-width="2"/><line x1="264" x2="264" y1="135" y2="141" stroke="#12263A" stroke-width="2"/><line x1="290" x2="290" y1="135" y2="145" stroke="#12263A" stroke-width="2"/><text x="30" y="162" font-size="14" font-weight="600" fill="#12263A" text-anchor="middle" font-family="system-ui,sans-serif">0</text><text x="160" y="162" font-size="14" font-weight="600" fill="#12263A" text-anchor="middle" font-family="system-ui,sans-serif">5</text><text x="290" y="162" font-size="14" font-weight="600" fill="#12263A" text-anchor="middle" font-family="system-ui,sans-serif">10</text><rect x="8" y="14" width="146" height="46" rx="10" fill="#fff" stroke="#AEB9BE" stroke-width="2.5"/><text x="81" y="34" font-size="12" font-weight="600" fill="#12263A" text-anchor="middle" font-family="system-ui,sans-serif">1. De ce nu mai jos?</text><text x="81" y="50" font-size="11" font-weight="500" fill="#4E5D6B" text-anchor="middle" font-family="system-ui,sans-serif">ce ai deja</text><rect x="166" y="14" width="146" height="46" rx="10" fill="#fff" stroke="#AEB9BE" stroke-width="2.5"/><text x="239" y="34" font-size="12" font-weight="600" fill="#12263A" text-anchor="middle" font-family="system-ui,sans-serif">2. Ce ar urca un punct?</text><text x="239" y="50" font-size="11" font-weight="500" fill="#4E5D6B" text-anchor="middle" font-family="system-ui,sans-serif">pasul următor</text><line x1="81" y1="60" x2="134" y2="122" stroke="#AEB9BE" stroke-width="2" stroke-dasharray="4 4"/><line x1="239" y1="60" x2="134" y2="122" stroke="#AEB9BE" stroke-width="2" stroke-dasharray="4 4"/><circle cx="134" cy="135" r="12" fill="#AEB9BE" stroke="#fff" stroke-width="3"/><text x="134" y="140" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="system-ui,sans-serif">4</text><text x="134" y="180" font-size="12" font-weight="600" fill="#4E5D6B" text-anchor="middle" font-family="system-ui,sans-serif">ÎNAINTE</text></svg></div>
+ <div class="body"><span class="chip seq">Pasul 2</span><h3>Scorul de dinainte</h3><p class="tx" aria-live="off"><span>Pasul doi: scorul de dinainte.</span> <span>Alege un număr de la zero la zece, care arată unde ești acum.</span> <span>Apoi răspunde la două întrebări.</span> <span>Prima: ce te face să fii la acest scor și nu mai jos?</span> <span>A doua: ce ar însemna să urci un singur punct?</span> <span>Notează ce îți vine prima dată, nu căuta răspunsul perfect.</span> </p><ul class="do"><li>Alege un scor de la 0 la 10</li><li>Răspunde la 2 întrebări</li></ul>
+ <div class="pr"><button class="pl" type="button" aria-pressed="false" aria-label="Ascultă: Scorul de dinainte"><span class="ic" aria-hidden="true"></span><span class="lbl">Ascultă</span></button><div class="pb" aria-hidden="true"><span></span></div><span class="tm">0:24</span></div></div></article>
+<article class="card" id="s-pas3" data-seg="pas3">
+ <div class="art"><svg class="sk" viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><rect x="18" y="30" width="112" height="62" rx="10" fill="#E3EEEB" stroke="#1F5C55" stroke-width="2.5"/><text x="74" y="56" font-size="14" font-weight="600" fill="#12263A" text-anchor="middle" font-family="system-ui,sans-serif">Tehnica A</text><text x="74" y="76" font-size="11" font-weight="500" fill="#4E5D6B" text-anchor="middle" font-family="system-ui,sans-serif">ex. reframing</text><rect x="190" y="30" width="112" height="62" rx="10" fill="#E3EEEB" stroke="#1F5C55" stroke-width="2.5"/><text x="246" y="56" font-size="14" font-weight="600" fill="#12263A" text-anchor="middle" font-family="system-ui,sans-serif">Tehnica B</text><text x="246" y="76" font-size="11" font-weight="500" fill="#4E5D6B" text-anchor="middle" font-family="system-ui,sans-serif">ex. ancorare</text><line x1="134" y1="61" x2="178" y2="61" stroke="#1F5C55" stroke-width="3" stroke-linecap="round"/><polygon points="186.0,61.0 177.2,65.8 177.2,56.2" fill="#1F5C55"/><circle cx="160" cy="138" r="28" fill="#fff" stroke="#12263A" stroke-width="3"/><rect x="152" y="104" width="16" height="8" rx="2" fill="#12263A"/><line x1="160" y1="138" x2="160" y2="120" stroke="#E8932B" stroke-width="3" stroke-linecap="round"/><line x1="160" y1="138" x2="172" y2="144" stroke="#12263A" stroke-width="3" stroke-linecap="round"/><text x="160" y="184" font-size="12" font-weight="600" fill="#4E5D6B" text-anchor="middle" font-family="system-ui,sans-serif">5–15 minute</text></svg></div>
+ <div class="body"><span class="chip seq">Pasul 3</span><h3>Două tehnici NLP</h3><p class="tx" aria-live="off"><span>Pasul trei: aplici două tehnici en el pe, una după alta.</span> <span>De exemplu reframing, ancorare, vizualizare sau poziții perceptuale.</span> <span>Pornește cronometrul din fișă și lucrează între cinci și cincisprezece minute.</span> <span>La final notează pe scurt ce ai observat.</span> </p><ul class="do"><li>Alege 2 tehnici potrivite temei</li><li>Pornește cronometrul: 5–15 minute</li></ul>
+ <div class="pr"><button class="pl" type="button" aria-pressed="false" aria-label="Ascultă: Două tehnici NLP"><span class="ic" aria-hidden="true"></span><span class="lbl">Ascultă</span></button><div class="pb" aria-hidden="true"><span></span></div><span class="tm">0:19</span></div></div></article>
+<article class="card" id="s-pas4" data-seg="pas4">
+ <div class="art"><svg class="sk" viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><line x1="30" x2="290" y1="135" y2="135" stroke="#12263A" stroke-width="3" stroke-linecap="round"/><line x1="30" x2="30" y1="135" y2="145" stroke="#12263A" stroke-width="2"/><line x1="56" x2="56" y1="135" y2="141" stroke="#12263A" stroke-width="2"/><line x1="82" x2="82" y1="135" y2="141" stroke="#12263A" stroke-width="2"/><line x1="108" x2="108" y1="135" y2="141" stroke="#12263A" stroke-width="2"/><line x1="134" x2="134" y1="135" y2="141" stroke="#12263A" stroke-width="2"/><line x1="160" x2="160" y1="135" y2="145" stroke="#12263A" stroke-width="2"/><line x1="186" x2="186" y1="135" y2="141" stroke="#12263A" stroke-width="2"/><line x1="212" x2="212" y1="135" y2="141" stroke="#12263A" stroke-width="2"/><line x1="238" x2="238" y1="135" y2="141" stroke="#12263A" stroke-width="2"/><line x1="264" x2="264" y1="135" y2="141" stroke="#12263A" stroke-width="2"/><line x1="290" x2="290" y1="135" y2="145" stroke="#12263A" stroke-width="2"/><text x="30" y="162" font-size="14" font-weight="600" fill="#12263A" text-anchor="middle" font-family="system-ui,sans-serif">0</text><text x="160" y="162" font-size="14" font-weight="600" fill="#12263A" text-anchor="middle" font-family="system-ui,sans-serif">5</text><text x="290" y="162" font-size="14" font-weight="600" fill="#12263A" text-anchor="middle" font-family="system-ui,sans-serif">10</text><circle cx="134" cy="135" r="10" fill="#AEB9BE" stroke="#fff" stroke-width="3"/><text x="134" y="140" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="system-ui,sans-serif">4</text><circle cx="212" cy="135" r="12" fill="#1F5C55" stroke="#fff" stroke-width="3"/><text x="212" y="140" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="system-ui,sans-serif">7</text><path d="M134,118 Q173.0,52 212,116" fill="none" stroke="#E8932B" stroke-width="3" stroke-linecap="round"/><polygon points="212.0,116.0 203.3,111.0 211.5,106.0" fill="#E8932B"/><text x="173.0" y="58" font-size="20" font-weight="800" fill="#E8932B" text-anchor="middle" font-family="system-ui,sans-serif">+3</text><text x="134" y="180" font-size="12" font-weight="600" fill="#4E5D6B" text-anchor="middle" font-family="system-ui,sans-serif">înainte</text><text x="212" y="180" font-size="12" font-weight="600" fill="#1F5C55" text-anchor="middle" font-family="system-ui,sans-serif">DUPĂ</text><circle cx="34" cy="26" r="11" fill="#E3EEEB" stroke="#1F5C55" stroke-width="2"/><text x="34" y="31" font-size="12" font-weight="600" fill="#12263A" text-anchor="middle" font-family="system-ui,sans-serif">1</text><circle cx="64" cy="26" r="11" fill="#E3EEEB" stroke="#1F5C55" stroke-width="2"/><text x="64" y="31" font-size="12" font-weight="600" fill="#12263A" text-anchor="middle" font-family="system-ui,sans-serif">2</text><circle cx="94" cy="26" r="11" fill="#E3EEEB" stroke="#1F5C55" stroke-width="2"/><text x="94" y="31" font-size="12" font-weight="600" fill="#12263A" text-anchor="middle" font-family="system-ui,sans-serif">3</text><text x="130" y="31" font-size="12" font-weight="600" fill="#4E5D6B" text-anchor="start" font-family="system-ui,sans-serif">3 întrebări</text></svg></div>
+ <div class="body"><span class="chip seq">Pasul 4</span><h3>Scorul de după</h3><p class="tx" aria-live="off"><span>Pasul patru: scorul de după.</span> <span>Folosești aceeași scală și răspunzi la trei întrebări.</span> <span>Ce s-a schimbat în gândirea ta?</span> <span>Ce idee nouă ai acum?</span> <span>Ce mic pas ar urca scorul încă un punct?</span> <span>Diferența dintre scorul de după și cel de dinainte este rezultatul exercițiului.</span> </p><ul class="do"><li>Alege scorul de după, pe aceeași scală</li><li>Răspunde la 3 întrebări</li></ul>
+ <div class="pr"><button class="pl" type="button" aria-pressed="false" aria-label="Ascultă: Scorul de după"><span class="ic" aria-hidden="true"></span><span class="lbl">Ascultă</span></button><div class="pb" aria-hidden="true"><span></span></div><span class="tm">0:20</span></div></div></article>
+<article class="card" id="s-pas5" data-seg="pas5">
+ <div class="art"><svg class="sk" viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><rect x="20" y="48" width="58" height="76" rx="6" fill="#fff" stroke="#12263A" stroke-width="3"/><line x1="30" x2="68" y1="64" y2="64" stroke="#AEB9BE" stroke-width="3" stroke-linecap="round"/><line x1="30" x2="68" y1="80" y2="80" stroke="#AEB9BE" stroke-width="3" stroke-linecap="round"/><line x1="30" x2="68" y1="96" y2="96" stroke="#AEB9BE" stroke-width="3" stroke-linecap="round"/><line x1="30" x2="68" y1="112" y2="112" stroke="#AEB9BE" stroke-width="3" stroke-linecap="round"/><text x="49" y="146" font-size="13" font-weight="600" fill="#12263A" text-anchor="middle" font-family="system-ui,sans-serif">Fișa</text><line x1="86" y1="86" x2="118" y2="86" stroke="#1F5C55" stroke-width="3" stroke-linecap="round"/><polygon points="126.0,86.0 117.2,90.8 117.2,81.2" fill="#1F5C55"/><text x="106" y="76" font-size="11" font-weight="500" fill="#4E5D6B" text-anchor="middle" font-family="system-ui,sans-serif">trimite</text><circle cx="160" cy="86" r="30" fill="#E3EEEB" stroke="#1F5C55" stroke-width="3"/><text x="160" y="92" font-size="15" font-weight="600" fill="#12263A" text-anchor="middle" font-family="system-ui,sans-serif">Make</text><text x="160" y="146" font-size="11" font-weight="500" fill="#4E5D6B" text-anchor="middle" font-family="system-ui,sans-serif">webhook</text><line x1="194" y1="86" x2="222" y2="86" stroke="#1F5C55" stroke-width="3" stroke-linecap="round"/><polygon points="230.0,86.0 221.2,90.8 221.2,81.2" fill="#1F5C55"/><text x="212" y="76" font-size="11" font-weight="500" fill="#4E5D6B" text-anchor="middle" font-family="system-ui,sans-serif">scrie</text><rect x="238" y="50" width="72" height="72" rx="6" fill="#fff" stroke="#14532D" stroke-width="3"/><line x1="238" x2="310" y1="74" y2="74" stroke="#14532D" stroke-width="2"/><line y1="50" y2="122" x1="262" x2="262" stroke="#14532D" stroke-width="2"/><line x1="238" x2="310" y1="98" y2="98" stroke="#14532D" stroke-width="2"/><line y1="50" y2="122" x1="286" x2="286" stroke="#14532D" stroke-width="2"/><text x="274" y="146" font-size="13" font-weight="600" fill="#12263A" text-anchor="middle" font-family="system-ui,sans-serif">Foaia Google</text></svg></div>
+ <div class="body"><span class="chip seq">Pasul 5</span><h3>Sinteza și salvarea</h3><p class="tx" aria-live="off"><span>Pasul cinci: sinteza și salvarea.</span> <span>Notezi ce s-a schimbat cel mai vizibil, ce resurse au apărut și ce rămâne de consolidat.</span> <span>Apoi apeși butonul de trimitere.</span> <span>Datele pleacă automat, prin Make, în foaia Google, care este baza de date a proiectului.</span> </p><ul class="do"><li>Notează ce s-a schimbat și ce rămâne de consolidat</li><li>Apasă „Trimite în baza de date”</li></ul>
+ <div class="pr"><button class="pl" type="button" aria-pressed="false" aria-label="Ascultă: Sinteza și salvarea"><span class="ic" aria-hidden="true"></span><span class="lbl">Ascultă</span></button><div class="pb" aria-hidden="true"><span></span></div><span class="tm">0:18</span></div><p class="lk"><a href="fisa-individuala.html">Deschide fișa individuală</a></p></div></article>
+<div class="gh"><h2>B. Cum citești rezultatele</h2><p>Calendar, grafic, hartă și interpretare.</p></div><article class="card" id="s-calendar" data-seg="calendar">
+ <div class="art"><svg class="sk" viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><line x1="25" x2="300" y1="100" y2="100" stroke="#12263A" stroke-width="3" stroke-linecap="round"/><circle cx="45" cy="100" r="9" fill="#1F5C55" stroke="#fff" stroke-width="3"/><text x="45" y="128" font-size="13" font-weight="600" fill="#12263A" text-anchor="middle" font-family="system-ui,sans-serif">1 oct</text><text x="45" y="146" font-size="11" font-weight="500" fill="#4E5D6B" text-anchor="middle" font-family="system-ui,sans-serif">aplicarea 1</text><rect x="15" y="48" width="14" height="14" rx="3" fill="#2E7D52"/><rect x="31" y="48" width="14" height="14" rx="3" fill="#2460A7"/><rect x="47" y="48" width="14" height="14" rx="3" fill="#7340B5"/><rect x="63" y="48" width="14" height="14" rx="3" fill="#D05020"/><text x="45" y="80" font-size="11" font-weight="500" fill="#4E5D6B" text-anchor="middle" font-family="system-ui,sans-serif">4 chestionare</text><circle cx="125" cy="100" r="9" fill="#1F5C55" stroke="#fff" stroke-width="3"/><text x="125" y="128" font-size="13" font-weight="600" fill="#12263A" text-anchor="middle" font-family="system-ui,sans-serif">15 oct</text><text x="125" y="146" font-size="11" font-weight="500" fill="#4E5D6B" text-anchor="middle" font-family="system-ui,sans-serif">aplicarea 2</text><rect x="95" y="48" width="14" height="14" rx="3" fill="#2E7D52"/><rect x="111" y="48" width="14" height="14" rx="3" fill="#2460A7"/><rect x="127" y="48" width="14" height="14" rx="3" fill="#7340B5"/><rect x="143" y="48" width="14" height="14" rx="3" fill="#D05020"/><text x="125" y="80" font-size="11" font-weight="500" fill="#4E5D6B" text-anchor="middle" font-family="system-ui,sans-serif">4 chestionare</text><circle cx="205" cy="100" r="9" fill="#1F5C55" stroke="#fff" stroke-width="3"/><text x="205" y="128" font-size="13" font-weight="600" fill="#12263A" text-anchor="middle" font-family="system-ui,sans-serif">29 oct</text><text x="205" y="146" font-size="11" font-weight="500" fill="#4E5D6B" text-anchor="middle" font-family="system-ui,sans-serif">aplicarea 3</text><rect x="175" y="48" width="14" height="14" rx="3" fill="#2E7D52"/><rect x="191" y="48" width="14" height="14" rx="3" fill="#2460A7"/><rect x="207" y="48" width="14" height="14" rx="3" fill="#7340B5"/><rect x="223" y="48" width="14" height="14" rx="3" fill="#D05020"/><text x="205" y="80" font-size="11" font-weight="500" fill="#4E5D6B" text-anchor="middle" font-family="system-ui,sans-serif">4 chestionare</text><circle cx="285" cy="100" r="9" fill="#1F5C55" stroke="#fff" stroke-width="3"/><text x="285" y="128" font-size="13" font-weight="600" fill="#12263A" text-anchor="middle" font-family="system-ui,sans-serif">12 nov</text><text x="285" y="146" font-size="11" font-weight="500" fill="#4E5D6B" text-anchor="middle" font-family="system-ui,sans-serif">aplicarea 4</text><rect x="255" y="48" width="14" height="14" rx="3" fill="#2E7D52"/><rect x="271" y="48" width="14" height="14" rx="3" fill="#2460A7"/><rect x="287" y="48" width="14" height="14" rx="3" fill="#7340B5"/><rect x="303" y="48" width="14" height="14" rx="3" fill="#D05020"/><text x="285" y="80" font-size="11" font-weight="500" fill="#4E5D6B" text-anchor="middle" font-family="system-ui,sans-serif">4 chestionare</text><text x="160" y="178" font-size="12" font-weight="600" fill="#4E5D6B" text-anchor="middle" font-family="system-ui,sans-serif">la fiecare persoană</text></svg></div>
+ <div class="body"><span class="chip alt">Rezultate</span><h3>Calendarul: 4 date, 16 chestionare</h3><p class="tx" aria-live="off"><span>Calendarul.</span> <span>Fiecare chestionar se aplică de patru ori, la două săptămâni: unu octombrie, cincisprezece octombrie, douăzeci și nouă octombrie și doisprezece noiembrie.</span> <span>La fiecare dată se aplică toate cele patru chestionare ale unei persoane.</span> <span>În total sunt șaizeci și patru de evaluări.</span> </p>
+ <div class="pr"><button class="pl" type="button" aria-pressed="false" aria-label="Ascultă: Calendarul: 4 date, 16 chestionare"><span class="ic" aria-hidden="true"></span><span class="lbl">Ascultă</span></button><div class="pb" aria-hidden="true"><span></span></div><span class="tm">0:20</span></div><p class="lk"><a href="pe-scurt.html#calendar">Vezi calendarul</a></p></div></article>
+<article class="card" id="s-grafic" data-seg="grafic">
+ <div class="art"><svg class="sk" viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><line x1="40" x2="300" y1="40" y2="40" stroke="#DCE3E5" stroke-width="2"/><line x1="40" x2="300" y1="80" y2="80" stroke="#DCE3E5" stroke-width="2"/><line x1="40" x2="300" y1="120" y2="120" stroke="#DCE3E5" stroke-width="2"/><line x1="40" x2="40" y1="24" y2="150" stroke="#12263A" stroke-width="3"/><line x1="40" x2="300" y1="150" y2="150" stroke="#12263A" stroke-width="3"/><polyline fill="none" stroke="#AEB9BE" stroke-width="4" stroke-linejoin="round" points="60,128 120,112 180,92 240,74"/><polyline fill="none" stroke="#1F5C55" stroke-width="4" stroke-linejoin="round" points="60,110 120,90 180,68 240,46"/><circle cx="60" cy="128" r="6" fill="#AEB9BE"/><circle cx="120" cy="112" r="6" fill="#AEB9BE"/><circle cx="180" cy="92" r="6" fill="#AEB9BE"/><circle cx="240" cy="74" r="6" fill="#AEB9BE"/><circle cx="60" cy="110" r="7" fill="#1F5C55"/><circle cx="120" cy="90" r="7" fill="#1F5C55"/><circle cx="180" cy="68" r="7" fill="#1F5C55"/><circle cx="240" cy="46" r="7" fill="#1F5C55"/><text x="60" y="168" font-size="11" font-weight="500" fill="#4E5D6B" text-anchor="middle" font-family="system-ui,sans-serif">1 oct</text><text x="120" y="168" font-size="11" font-weight="500" fill="#4E5D6B" text-anchor="middle" font-family="system-ui,sans-serif">15 oct</text><text x="180" y="168" font-size="11" font-weight="500" fill="#4E5D6B" text-anchor="middle" font-family="system-ui,sans-serif">29 oct</text><text x="240" y="168" font-size="11" font-weight="500" fill="#4E5D6B" text-anchor="middle" font-family="system-ui,sans-serif">12 nov</text><circle cx="190" cy="22" r="6" fill="#AEB9BE"/><text x="200" y="26" font-size="11" font-weight="600" fill="#4E5D6B" text-anchor="start" font-family="system-ui,sans-serif">înainte</text><circle cx="250" cy="22" r="6" fill="#1F5C55"/><text x="260" y="26" font-size="11" font-weight="600" fill="#1F5C55" text-anchor="start" font-family="system-ui,sans-serif">după</text></svg></div>
+ <div class="body"><span class="chip alt">Rezultate</span><h3>Graficul de evoluție</h3><p class="tx" aria-live="off"><span>Graficul de evoluție.</span> <span>Linia gri este scorul de dinainte, linia colorată este scorul de după.</span> <span>Dacă linia colorată urcă de la o dată la alta, chestionarul funcționează.</span> <span>Fiecare persoană are culoarea ei, la fel în toate paginile.</span> </p>
+ <div class="pr"><button class="pl" type="button" aria-pressed="false" aria-label="Ascultă: Graficul de evoluție"><span class="ic" aria-hidden="true"></span><span class="lbl">Ascultă</span></button><div class="pb" aria-hidden="true"><span></span></div><span class="tm">0:17</span></div><p class="lk"><a href="fise-completate.html">Vezi graficele pe persoană</a></p></div></article>
+<article class="card" id="s-harta" data-seg="harta">
+ <div class="art"><svg class="sk" viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><rect x="26" y="20" width="50" height="30" rx="5" fill="hsl(172,45%,77%)"/><text x="51" y="40" font-size="14" font-weight="700" fill="#12263A" text-anchor="middle" font-family="system-ui,sans-serif">3</text><rect x="80" y="20" width="50" height="30" rx="5" fill="hsl(172,45%,70%)"/><text x="105" y="40" font-size="14" font-weight="700" fill="#12263A" text-anchor="middle" font-family="system-ui,sans-serif">4</text><rect x="134" y="20" width="50" height="30" rx="5" fill="hsl(172,45%,64%)"/><text x="159" y="40" font-size="14" font-weight="700" fill="#12263A" text-anchor="middle" font-family="system-ui,sans-serif">5</text><rect x="188" y="20" width="50" height="30" rx="5" fill="hsl(172,45%,51%)"/><text x="213" y="40" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" font-family="system-ui,sans-serif">7</text><rect x="242" y="20" width="50" height="30" rx="5" fill="hsl(172,45%,45%)"/><text x="267" y="40" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" font-family="system-ui,sans-serif">8</text><rect x="26" y="54" width="50" height="30" rx="5" fill="hsl(172,45%,77%)"/><text x="51" y="74" font-size="14" font-weight="700" fill="#12263A" text-anchor="middle" font-family="system-ui,sans-serif">3</text><rect x="80" y="54" width="50" height="30" rx="5" fill="hsl(172,45%,64%)"/><text x="105" y="74" font-size="14" font-weight="700" fill="#12263A" text-anchor="middle" font-family="system-ui,sans-serif">5</text><rect x="134" y="54" width="50" height="30" rx="5" fill="hsl(172,45%,58%)"/><text x="159" y="74" font-size="14" font-weight="700" fill="#12263A" text-anchor="middle" font-family="system-ui,sans-serif">6</text><rect x="188" y="54" width="50" height="30" rx="5" fill="hsl(172,45%,51%)"/><text x="213" y="74" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" font-family="system-ui,sans-serif">7</text><rect x="242" y="54" width="50" height="30" rx="5" fill="hsl(172,45%,45%)"/><text x="267" y="74" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" font-family="system-ui,sans-serif">8</text><rect x="26" y="88" width="50" height="30" rx="5" fill="hsl(172,45%,83%)"/><text x="51" y="108" font-size="14" font-weight="700" fill="#12263A" text-anchor="middle" font-family="system-ui,sans-serif">2</text><rect x="80" y="88" width="50" height="30" rx="5" fill="hsl(172,45%,77%)"/><text x="105" y="108" font-size="14" font-weight="700" fill="#12263A" text-anchor="middle" font-family="system-ui,sans-serif">3</text><rect x="134" y="88" width="50" height="30" rx="5" fill="hsl(172,45%,64%)"/><text x="159" y="108" font-size="14" font-weight="700" fill="#12263A" text-anchor="middle" font-family="system-ui,sans-serif">5</text><rect x="188" y="88" width="50" height="30" rx="5" fill="hsl(172,45%,58%)"/><text x="213" y="108" font-size="14" font-weight="700" fill="#12263A" text-anchor="middle" font-family="system-ui,sans-serif">6</text><rect x="242" y="88" width="50" height="30" rx="5" fill="hsl(172,45%,51%)"/><text x="267" y="108" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" font-family="system-ui,sans-serif">7</text><rect x="26" y="122" width="50" height="30" rx="5" fill="hsl(172,45%,83%)"/><text x="51" y="142" font-size="14" font-weight="700" fill="#12263A" text-anchor="middle" font-family="system-ui,sans-serif">2</text><rect x="80" y="122" width="50" height="30" rx="5" fill="hsl(172,45%,70%)"/><text x="105" y="142" font-size="14" font-weight="700" fill="#12263A" text-anchor="middle" font-family="system-ui,sans-serif">4</text><rect x="134" y="122" width="50" height="30" rx="5" fill="hsl(172,45%,64%)"/><text x="159" y="142" font-size="14" font-weight="700" fill="#12263A" text-anchor="middle" font-family="system-ui,sans-serif">5</text><rect x="188" y="122" width="50" height="30" rx="5" fill="hsl(172,45%,58%)"/><text x="213" y="142" font-size="14" font-weight="700" fill="#12263A" text-anchor="middle" font-family="system-ui,sans-serif">6</text><rect x="242" y="122" width="50" height="30" rx="5" fill="hsl(172,45%,45%)"/><text x="267" y="142" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" font-family="system-ui,sans-serif">8</text><text x="51" y="168" font-size="11" font-weight="500" fill="#4E5D6B" text-anchor="middle" font-family="system-ui,sans-serif">start</text><text x="213" y="168" font-size="11" font-weight="500" fill="#4E5D6B" text-anchor="middle" font-family="system-ui,sans-serif">aplicările 1 → 4</text><text x="290" y="168" font-size="11" font-weight="600" fill="#12263A" text-anchor="middle" font-family="system-ui,sans-serif"></text></svg></div>
+ <div class="body"><span class="chip alt">Rezultate</span><h3>Harta scorurilor</h3><p class="tx" aria-live="off"><span>Harta scorurilor.</span> <span>Fiecare căsuță este scorul de după, la o anumită aplicare.</span> <span>Cu cât culoarea este mai închisă, cu atât scorul este mai mare.</span> <span>Coloana din dreapta arată creșterea totală, de la prima evaluare până la ultima.</span> </p>
+ <div class="pr"><button class="pl" type="button" aria-pressed="false" aria-label="Ascultă: Harta scorurilor"><span class="ic" aria-hidden="true"></span><span class="lbl">Ascultă</span></button><div class="pb" aria-hidden="true"><span></span></div><span class="tm">0:16</span></div><p class="lk"><a href="pe-scurt.html#harta">Vezi harta cu 64 de scoruri</a></p></div></article>
+<article class="card" id="s-interpretare" data-seg="interpretare">
+ <div class="art"><svg class="sk" viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><line x1="20" x2="300" y1="150" y2="150" stroke="#12263A" stroke-width="3"/><rect x="48" y="136" width="64" height="14" rx="4" fill="#AEB9BE"/><rect x="128" y="96" width="64" height="54" rx="4" fill="#E8932B"/><rect x="208" y="40" width="64" height="110" rx="4" fill="#14532D"/><text x="80" y="125" font-size="16" font-weight="600" fill="#12263A" text-anchor="middle" font-family="system-ui,sans-serif">0</text><text x="160" y="86" font-size="16" font-weight="600" fill="#12263A" text-anchor="middle" font-family="system-ui,sans-serif">+1 / +2</text><text x="240" y="30" font-size="16" font-weight="600" fill="#12263A" text-anchor="middle" font-family="system-ui,sans-serif">+3 / +4</text><text x="80" y="170" font-size="11" font-weight="500" fill="#4E5D6B" text-anchor="middle" font-family="system-ui,sans-serif">schimbi tehnica</text><text x="160" y="170" font-size="11" font-weight="500" fill="#4E5D6B" text-anchor="middle" font-family="system-ui,sans-serif">rezultat bun</text><text x="240" y="170" font-size="11" font-weight="500" fill="#4E5D6B" text-anchor="middle" font-family="system-ui,sans-serif">schimbare puternică</text></svg></div>
+ <div class="body"><span class="chip alt">Rezultate</span><h3>Cum citești creșterea</h3><p class="tx" aria-live="off"><span>Cum citești creșterea.</span> <span>Un punct sau două, într-o singură sesiune, este un rezultat bun.</span> <span>Trei sau patru puncte arată o schimbare puternică.</span> <span>Dacă scorul nu se mișcă, schimbi tehnica, nu persoana.</span> <span>Important este traseul pe cele patru aplicări, nu un singur scor.</span> </p>
+ <div class="pr"><button class="pl" type="button" aria-pressed="false" aria-label="Ascultă: Cum citești creșterea"><span class="ic" aria-hidden="true"></span><span class="lbl">Ascultă</span></button><div class="pb" aria-hidden="true"><span></span></div><span class="tm">0:18</span></div><p class="lk"><a href="pe-scurt.html#persoane">Vezi creșterea pe persoană</a></p></div></article>
+<div class="gh"><h2>C. Cum e construit</h2><p>Cele două variante de fișă și structura proiectului.</p></div><article class="card" id="s-variante" data-seg="variante">
+ <div class="art"><svg class="sk" viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><circle cx="75" cy="52" r="12" fill="#1F5C55"/><rect x="59" y="68" width="32" height="34" rx="14" fill="#1F5C55"/><rect x="38" y="106" width="74" height="32" rx="6" fill="#fff" stroke="#12263A" stroke-width="3"/><text x="75" y="126" font-size="12" font-weight="600" fill="#12263A" text-anchor="middle" font-family="system-ui,sans-serif">fișa</text><text x="75" y="166" font-size="14" font-weight="600" fill="#12263A" text-anchor="middle" font-family="system-ui,sans-serif">Individual</text><line x1="160" x2="160" y1="24" y2="170" stroke="#AEB9BE" stroke-width="2" stroke-dasharray="5 5"/><circle cx="205" cy="52" r="12" fill="#E8932B"/><rect x="189" y="68" width="32" height="34" rx="14" fill="#E8932B"/><circle cx="265" cy="52" r="12" fill="#1F5C55"/><rect x="249" y="68" width="32" height="34" rx="14" fill="#1F5C55"/><rect x="190" y="106" width="90" height="32" rx="6" fill="#fff" stroke="#12263A" stroke-width="3"/><text x="235" y="126" font-size="12" font-weight="600" fill="#12263A" text-anchor="middle" font-family="system-ui,sans-serif">fișa</text><path d="M222,30 q-0,-18 22,-18 h12 q20,0 20,18" fill="none" stroke="#AEB9BE" stroke-width="0"/><text x="235" y="166" font-size="14" font-weight="600" fill="#12263A" text-anchor="middle" font-family="system-ui,sans-serif">Asistat</text><text x="205" y="92" font-size="10" font-weight="500" fill="#4E5D6B" text-anchor="middle" font-family="system-ui,sans-serif">facilitator</text><text x="265" y="92" font-size="10" font-weight="500" fill="#4E5D6B" text-anchor="middle" font-family="system-ui,sans-serif">persoana</text></svg></div>
+ <div class="body"><span class="chip alt">Construcție</span><h3>Individual sau asistat</h3><p class="tx" aria-live="off"><span>Două variante de fișă.</span> <span>Varianta individuală o completezi singur, cu cronometru.</span> <span>Varianta asistată are un facilitator, care pune întrebările exact cum sunt scrise, nu interpretează și lasă persoana să răspundă în cuvintele ei.</span> <span>Ambele se salvează în același loc.</span> </p>
+ <div class="pr"><button class="pl" type="button" aria-pressed="false" aria-label="Ascultă: Individual sau asistat"><span class="ic" aria-hidden="true"></span><span class="lbl">Ascultă</span></button><div class="pb" aria-hidden="true"><span></span></div><span class="tm">0:19</span></div><p class="lk"><a href="fisa-individuala.html">Fișa individuală</a><a href="fisa-asistata.html">Fișa asistată</a></p></div></article>
+<article class="card" id="s-structura" data-seg="structura">
+ <div class="art"><svg class="sk" viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><text x="160" y="16" font-size="12" font-weight="600" fill="#4E5D6B" text-anchor="middle" font-family="system-ui,sans-serif">Colectare</text><rect x="14" y="24" width="80" height="38" rx="10" fill="#E3EEEB" stroke="#1F5C55" stroke-width="2.5"/><text x="54" y="48" font-size="14" font-weight="600" fill="#12263A" text-anchor="middle" font-family="system-ui,sans-serif">Fișa</text><line x1="98" y1="43" x2="118" y2="43" stroke="#12263A" stroke-width="3" stroke-linecap="round"/><polygon points="126.0,43.0 117.2,47.8 117.2,38.2" fill="#12263A"/><rect x="130" y="24" width="70" height="38" rx="10" fill="#E3EEEB" stroke="#1F5C55" stroke-width="2.5"/><text x="165" y="48" font-size="14" font-weight="600" fill="#12263A" text-anchor="middle" font-family="system-ui,sans-serif">Make</text><line x1="204" y1="43" x2="224" y2="43" stroke="#12263A" stroke-width="3" stroke-linecap="round"/><polygon points="232.0,43.0 223.2,47.8 223.2,38.2" fill="#12263A"/><rect x="236" y="24" width="72" height="38" rx="10" fill="#fff" stroke="#14532D" stroke-width="2.5"/><text x="272" y="48" font-size="12" font-weight="600" fill="#12263A" text-anchor="middle" font-family="system-ui,sans-serif">Foaia Google</text><text x="160" y="102" font-size="12" font-weight="600" fill="#4E5D6B" text-anchor="middle" font-family="system-ui,sans-serif">Afișare</text><rect x="10" y="110" width="68" height="40" rx="8" fill="#fff" stroke="#12263A" stroke-width="2.5"/><text x="44" y="134" font-size="12" font-weight="600" fill="#12263A" text-anchor="middle" font-family="system-ui,sans-serif">Pe scurt</text><rect x="86" y="110" width="68" height="40" rx="8" fill="#fff" stroke="#12263A" stroke-width="2.5"/><text x="120" y="134" font-size="12" font-weight="600" fill="#12263A" text-anchor="middle" font-family="system-ui,sans-serif">Fișe</text><rect x="162" y="110" width="68" height="40" rx="8" fill="#fff" stroke="#12263A" stroke-width="2.5"/><text x="196" y="134" font-size="12" font-weight="600" fill="#12263A" text-anchor="middle" font-family="system-ui,sans-serif">16 pagini</text><rect x="238" y="110" width="68" height="40" rx="8" fill="#fff" stroke="#12263A" stroke-width="2.5"/><text x="272" y="134" font-size="12" font-weight="600" fill="#12263A" text-anchor="middle" font-family="system-ui,sans-serif">Manual</text><text x="160" y="176" font-size="11" font-weight="500" fill="#4E5D6B" text-anchor="middle" font-family="system-ui,sans-serif">aceleași culori și aceeași navigare</text></svg></div>
+ <div class="body"><span class="chip alt">Construcție</span><h3>Structura proiectului</h3><p class="tx" aria-live="off"><span>Structura proiectului.</span> <span>Fișa trimite datele către Make.</span> <span>Make le scrie în foaia Google.</span> <span>Paginile publice arată rezultatele: pagina Pe scurt, fișele completate, cele șaisprezece pagini pe chestionar și acest manual.</span> <span>Toate folosesc aceleași culori, ca să te orientezi repede.</span> </p>
+ <div class="pr"><button class="pl" type="button" aria-pressed="false" aria-label="Ascultă: Structura proiectului"><span class="ic" aria-hidden="true"></span><span class="lbl">Ascultă</span></button><div class="pb" aria-hidden="true"><span></span></div><span class="tm">0:19</span></div><p class="lk"><a href="modele.html">Toate cele 4 modele de prezentare</a><a href="https://docs.google.com/spreadsheets/d/1tpjzIU1b2Uq2igwAHUnbVU86tSvgdGxzzeMcuPUuNs4/edit">Foaia Google</a></p></div></article>
 
-<!-- HERO -->
-<div class="hero">
-  <p class="eyebrow">Master NLP · Ghid de utilizare</p>
-  <h1>Manual Scaling Questions</h1>
-  <p class="sub">Cum funcționează metoda, cum se completează o fișă și cum se interpretează rezultatele — pentru participant și pentru facilitator.</p>
-  <div class="toc">
-    <a href="#ce-sunt">Ce sunt</a>
-    <a href="#scala">Scala 0–10</a>
-    <a href="#pasi">Pașii metodei</a>
-    <a href="#individual">Varianta individuală</a>
-    <a href="#asistat">Varianta asistată</a>
-    <a href="#interpretare">Interpretare</a>
-    <a href="#master">Cadru teoretic</a>
-  </div>
+</main>
+<p class="foot">Vrei și partea de teorie (Steve de Shazer, cadrul pentru Master)? <a href="teorie.html">Citește teoria</a>. · Date demonstrative.</p>
 </div>
-
-<!-- CE SUNT -->
-<div class="card" id="ce-sunt">
-  <h2>Ce sunt Scaling Questions?</h2>
-  <p class="lead">O tehnică solution-focused dezvoltată de Steve de Shazer și Insoo Kim Berg la Brief Family Therapy Center, Milwaukee, 1980s.</p>
-  <div class="quote">
-    „Pe o scală de la 0 la 10, unde 10 înseamnă că problema e complet rezolvată și 0 înseamnă cea mai gravă formă a ei, unde te situezi chiar acum?"
-    <cite>— Steve de Shazer, întrebarea fundamentală</cite>
-  </div>
-  <p>Scaling Questions nu măsoară o realitate obiectivă. Măsoară <strong>percepția persoanei</strong> asupra situației, înainte și după o intervenție. Diferența dintre cele două scoruri arată cât de mult s-a schimbat perspectiva.</p>
-  <h3>De ce funcționează</h3>
-  <ul>
-    <li>Transformă o problemă vagă într-o valoare numerică concretă</li>
-    <li>Pune accent pe <strong>ce funcționează deja</strong>, nu pe ce e greșit</li>
-    <li>Generează micro-obiective realiste: nu de la 2 la 10, ci de la 2 la 3</li>
-    <li>Crește motivația prin conștientizarea progresului</li>
-    <li>Se poate aplica singur sau cu facilitator</li>
-  </ul>
-  <div class="chip-row">
-    <span class="chip">Solution-focused</span>
-    <span class="chip">Steve de Shazer</span>
-    <span class="chip">Brief therapy</span>
-    <span class="chip">NLP</span>
-    <span class="chip">Auto-evaluare</span>
-  </div>
-</div>
-
-<!-- SCALA -->
-<div class="card" id="scala">
-  <h2>Cum funcționează scala</h2>
-  <p class="lead">Scala de la 0 la 10 este definită de participant, nu de facilitator. Același număr înseamnă altceva pentru fiecare persoană și fiecare temă.</p>
-
-  <div class="scale-vis">
-    <div class="scale-markers">
-      <span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span>
-    </div>
-    <div class="scale-track"></div>
-    <div class="scale-labels"><span>Cea mai gravă formă a problemei</span><span>Problema complet rezolvată</span></div>
-  </div>
-
-  <div class="scale-example">
-    <div class="scale-ex-box">
-      <div class="n">0</div>
-      <p>Definit de participant: cum arată situația la cel mai rău nivel posibil. Concret, cu imagini și senzații.</p>
-    </div>
-    <div class="scale-ex-box">
-      <div class="n">10</div>
-      <p>Definit de participant: cum arată situația când e complet rezolvată. Concret, cu imagini și senzații.</p>
-    </div>
-  </div>
-
-  <div class="tip">
-    <strong>Important:</strong> Nu există un scor corect sau greșit. Un 3 la începutul exercițiului și un 5 la final arată că perspectiva s-a schimbat cu 2 puncte — acesta este rezultatul.
-  </div>
-
-  <h3>Ce înseamnă diferența de scor</h3>
-  <div class="diff-vis">
-    <div><div class="diff-score">3</div><div class="diff-label">PRE</div></div>
-    <div class="diff-arrow">→</div>
-    <div><div class="diff-score after">6</div><div class="diff-label">POST</div></div>
-    <div style="padding-left:.5rem"><div class="diff-change">+3</div><div class="diff-label">diferența</div></div>
-  </div>
-  <p>O diferență de <strong>+1 sau +2 puncte</strong> într-o singură sesiune este un rezultat bun. Schimbarea de perspectivă, nu atingerea lui 10, este scopul exercițiului.</p>
-</div>
-
-<!-- PASI -->
-<div class="card" id="pasi">
-  <h2>Pașii metodei</h2>
-  <p class="lead">Indiferent de variantă — individuală sau asistată — metoda urmează aceeași structură în șapte pași.</p>
-
-  <div class="flow">
-    <div class="flow-box">1. Context</div>
-    <div class="flow-arr">→</div>
-    <div class="flow-box">2. Scala</div>
-    <div class="flow-arr">→</div>
-    <div class="flow-box">3. Scor PRE</div>
-    <div class="flow-arr">→</div>
-    <div class="flow-box">4. Tehnică NLP</div>
-    <div class="flow-arr">→</div>
-    <div class="flow-box">5. Scor POST</div>
-    <div class="flow-arr">→</div>
-    <div class="flow-box">6. Sinteză</div>
-  </div>
-
-  <div class="steps">
-    <div class="step-row">
-      <div class="step-num">1</div>
-      <div class="step-body">
-        <h4>Definești contextul</h4>
-        <p>Descrie situația concretă pe care vrei să o lucrezi și ce vrei să obții din acest exercițiu.</p>
-        <p class="q-example">„Care este situația pe care vrei să o explorezi astăzi?"</p>
-      </div>
-    </div>
-    <div class="step-row">
-      <div class="step-num">2</div>
-      <div class="step-body">
-        <h4>Definești scala</h4>
-        <p>Ancorezi concret ce înseamnă 0 și ce înseamnă 10 pentru această temă specifică. Cu imagini, senzații, comportamente.</p>
-        <p class="q-example">„Ce se întâmplă exact când ești la 0? Dar la 10?"</p>
-      </div>
-    </div>
-    <div class="step-row">
-      <div class="step-num">3</div>
-      <div class="step-body">
-        <h4>Scorezi PRE</h4>
-        <p>Evaluezi unde te situezi acum, înainte de exercițiu. Răspunzi la două întrebări cheie.</p>
-        <p class="q-example">„Ce te face să fii la X și nu la un scor mai mic?" / „Ce ar însemna să urci un punct?"</p>
-      </div>
-    </div>
-    <div class="step-row">
-      <div class="step-num">4</div>
-      <div class="step-body">
-        <h4>Aplici tehnica NLP</h4>
-        <p>Alegi o tehnică potrivită temei: reframing, ancorare, schimbare de submodalități, poziții perceptuale, timeline, vizualizare, swish.</p>
-        <p class="q-example">Durata recomandată: 5–15 minute.</p>
-      </div>
-    </div>
-    <div class="step-row">
-      <div class="step-num">5</div>
-      <div class="step-body">
-        <h4>Scorezi POST</h4>
-        <p>Evaluezi unde te situezi după exercițiu, pe aceeași scală. Răspunzi la trei întrebări cheie.</p>
-        <p class="q-example">„Ce s-a schimbat în gândirea ta?" / „Ce idee nouă ai acum?" / „Ce pas următor?"</p>
-      </div>
-    </div>
-    <div class="step-row">
-      <div class="step-num">6</div>
-      <div class="step-body">
-        <h4>Sintetizezi</h4>
-        <p>Notezi ce s-a schimbat cel mai vizibil, ce resurse au apărut și ce trebuie consolidat în sesiunile următoare.</p>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- INDIVIDUAL -->
-<div class="card" id="individual">
-  <h2>Varianta individuală</h2>
-  <p class="lead">Fără facilitator. Persoana parcurge toți pașii singură, în ritmul ei, cu cronometru pentru tehnica NLP.</p>
-  <h3>Când se folosește</h3>
-  <ul>
-    <li>Practică personală, în afara sesiunilor</li>
-    <li>Auto-monitorizarea evoluției pe o temă</li>
-    <li>Colectarea datelor pentru cercetare sau prezentare</li>
-  </ul>
-  <h3>Cum se completează</h3>
-  <ol>
-    <li>Deschide fișa individuală și completează data și tema</li>
-    <li>Parcurge pașii 1–6 în ordinea din fișă</li>
-    <li>Pornește cronometrul când aplici tehnica NLP</li>
-    <li>La final, apasă <strong>Trimite în baza de date</strong> — datele se salvează automat</li>
-  </ol>
-  <div class="tip">
-    <strong>Timp estimat:</strong> 20–35 minute pentru o fișă completă, din care 5–15 minute pentru tehnica NLP.
-  </div>
-  <div class="cta-row">
-    <a href="fisa-individuala.html" class="btn btn-primary">Deschide fișa individuală →</a>
-  </div>
-</div>
-
-<!-- ASISTAT -->
-<div class="card" id="asistat">
-  <h2>Varianta asistată</h2>
-  <p class="lead">Cu facilitator. Facilitatorul pune întrebările, persoana răspunde și scorează. Facilitatorul completează fișa în timp real.</p>
-  <h3>Rolul facilitatorului</h3>
-  <ul>
-    <li>Pune întrebările din fișă exact cum sunt formulate</li>
-    <li>Nu interpretează și nu sugerează răspunsuri</li>
-    <li>Lasă persoana să definească scala în propriii termeni</li>
-    <li>Alege tehnica NLP împreună cu persoana</li>
-    <li>Notează răspunsurile și completează fișa</li>
-  </ul>
-  <h3>Întrebările cheie ale facilitatorului</h3>
-  <div class="steps">
-    <div class="step-row">
-      <div class="step-num" style="font-size:1.5rem">PRE</div>
-      <div class="step-body">
-        <p class="q-example">„Pe o scală de la 0 la 10, unde 0 e cea mai gravă formă și 10 e rezolvat complet, unde ești acum?"</p>
-        <p class="q-example">„Ce te face să fii la [scor] și nu la un scor mai mic?"</p>
-        <p class="q-example">„Ce ar însemna concret să urci un punct, de la [scor] la [scor+1]?"</p>
-      </div>
-    </div>
-    <div class="step-row">
-      <div class="step-num" style="font-size:1.5rem">POST</div>
-      <div class="step-body">
-        <p class="q-example">„Acum, pe aceeași scală, unde te situezi?"</p>
-        <p class="q-example">„Ce s-a schimbat în gândirea ta, astfel încât ești la [scor nou] și nu la [scor vechi]?"</p>
-        <p class="q-example">„Ce idee nouă sau perspectivă ai acum?"</p>
-        <p class="q-example">„Ce mic pas ar trebui să se întâmple ca să urci încă un punct?"</p>
-      </div>
-    </div>
-  </div>
-  <div class="cta-row">
-    <a href="fisa-asistata.html" class="btn btn-primary">Deschide fișa asistată →</a>
-  </div>
-</div>
-
-<!-- INTERPRETARE -->
-<div class="card" id="interpretare">
-  <h2>Cum se interpretează rezultatele</h2>
-  <p class="lead">Diferența PRE → POST nu este o notă. Este un indicator al schimbării de perspectivă produse de tehnica NLP.</p>
-  <h3>Ghid de interpretare</h3>
-  <div class="steps">
-    <div class="step-row">
-      <div class="step-num" style="font-size:1.5rem;color:var(--accent)">0</div>
-      <div class="step-body">
-        <h4>Scor neschimbat</h4>
-        <p>Tehnica nu a produs o schimbare vizibilă în această sesiune. Se recomandă o altă tehnică sau o reformulare a temei.</p>
-      </div>
-    </div>
-    <div class="step-row">
-      <div class="step-num" style="font-size:1.5rem;color:#B8A000">+1 / +2</div>
-      <div class="step-body">
-        <h4>Schimbare moderată</h4>
-        <p>Rezultat tipic și bun pentru o singură sesiune. Perspectiva s-a schimbat, persoana are un pas concret.</p>
-      </div>
-    </div>
-    <div class="step-row">
-      <div class="step-num" style="font-size:1.5rem;color:var(--primary)">+3 / +4</div>
-      <div class="step-body">
-        <h4>Schimbare semnificativă</h4>
-        <p>Tehnica a produs un impact puternic. Se recomandă consolidarea în sesiunile următoare.</p>
-      </div>
-    </div>
-  </div>
-  <div class="tip">
-    <strong>Evoluția în timp</strong> este mai relevantă decât scorul dintr-o singură sesiune. Patru evaluări la interval de două săptămâni arată trendul real.
-  </div>
-</div>
-
-<!-- CADRU TEORETIC -->
-<div class="card" id="master">
-  <h2>Cadru teoretic — Master NLP</h2>
-  <p class="lead">Scaling Questions integrează elemente din terapia solution-focused și din NLP, combinând evaluarea numerică cu tehnicile de schimbare a perspectivei.</p>
-  <h3>Originea metodei</h3>
-  <p>Develop de <strong>Steve de Shazer</strong> și <strong>Insoo Kim Berg</strong> la Brief Family Therapy Center din Milwaukee în anii 1980, Scaling Questions face parte din arsenalul terapiei centrate pe soluții (Solution-Focused Brief Therapy — SFBT).</p>
-  <h3>Integrarea cu NLP</h3>
-  <p>În cadrul practicii NLP, Scaling Questions funcționează ca un instrument de calibrare înainte și după aplicarea tehnicilor. Ele oferă:</p>
-  <ul>
-    <li><strong>Ancorare numerică</strong> — transformă starea internă într-o valoare măsurabilă</li>
-    <li><strong>Direcție</strong> — „Ce ar însemna un punct în plus?" generează reprezentări interne ale schimbării dorite</li>
-    <li><strong>Dovadă a schimbării</strong> — scorul POST confirmă că tehnica a produs un efect</li>
-    <li><strong>Resurse existente</strong> — „Ce te face să nu fii la 0?" identifică resursele deja prezente</li>
-  </ul>
-  <h3>Tehnici NLP compatibile</h3>
-  <div class="chip-row">
-    <span class="chip">Reframing</span>
-    <span class="chip">Ancorare</span>
-    <span class="chip">Schimbare de submodalități</span>
-    <span class="chip">Poziții perceptuale</span>
-    <span class="chip">Timeline</span>
-    <span class="chip">Vizualizare</span>
-    <span class="chip">Swish pattern</span>
-    <span class="chip">Parts integration</span>
-  </div>
-  <div class="quote">
-    „The question is not what is wrong, but what works."
-    <cite>— Insoo Kim Berg</cite>
-  </div>
-  <h3>Protocolul de cercetare folosit</h3>
-  <ul>
-    <li>4 participanți, câte 4 chestionare (teme) fiecare, adică 16 chestionare</li>
-    <li>Fiecare chestionar se aplică de patru ori, la interval de 2 săptămâni (1 octombrie, 15 octombrie, 29 octombrie, 12 noiembrie): 64 de evaluări</li>
-    <li>La fiecare aplicare: scor înainte, două tehnici NLP, scor după</li>
-    <li>Scorul pornește la fiecare aplicare de unde s-a oprit cea precedentă, iar evoluția se vede pe grafic</li>
-    <li>Tip fișă: individuală (neasistat)</li>
-    <li>Date colectate în Google Sheets via webhook Make.com</li>
-  </ul>
-  <div class="cta-row">
-    <a href="fise-completate.html" class="btn btn-primary">Vezi fișele completate →</a>
-    <a href="fisa-individuala.html" class="btn btn-outline">Aplică metoda acum</a>
-  </div>
-</div>
-
-</div>
-</body>
-</html>
+<div class="dock" id="dock" hidden role="group" aria-label="Player ghid"><span class="tt" id="dtt"></span><button id="dprev" type="button" aria-label="Pasul anterior">⏮</button><button id="dpp" type="button" aria-label="Redă">▶</button><button id="dnext" type="button" aria-label="Pasul următor">⏭</button><button id="dsp" type="button" aria-label="Viteză">1×</button><button id="dx" type="button" aria-label="Închide player">✕</button></div>
+<script>
+const SEG = [{"id": "intro", "file": "01-intro.mp3", "dur": 21}, {"id": "pas1", "file": "02-pas1.mp3", "dur": 20}, {"id": "pas2", "file": "03-pas2.mp3", "dur": 24}, {"id": "pas3", "file": "04-pas3.mp3", "dur": 19}, {"id": "pas4", "file": "05-pas4.mp3", "dur": 20}, {"id": "pas5", "file": "06-pas5.mp3", "dur": 18}, {"id": "calendar", "file": "07-calendar.mp3", "dur": 20}, {"id": "grafic", "file": "08-grafic.mp3", "dur": 17}, {"id": "harta", "file": "09-harta.mp3", "dur": 16}, {"id": "interpretare", "file": "12-interpretare.mp3", "dur": 18}, {"id": "variante", "file": "10-variante.mp3", "dur": 19}, {"id": "structura", "file": "11-structura.mp3", "dur": 19}];
+const A = new Audio(); A.preload = 'none';
+const cards = SEG.map(s => document.getElementById('s-'+s.id));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const dock = document.getElementById('dock'), dtt = document.getElementById('dtt'), dpp = document.getElementById('dpp');
+const fmt = t => { t = Math.round(t||0); return Math.floor(t/60)+':'+String(t%60).padStart(2,'0'); };
+let idx = -1, queue = false, rate = 1;
+const cum = cards.map(c => { const sp=[...c.querySelectorAll('.tx span')]; const L=sp.map(s=>s.textContent.length); const T=L.reduce((a,b)=>a+b,0); let a=0; return L.map(l=>(a+=l)/T); });
+function ui(on){
+  cards.forEach((c,k)=>{ const me = k===idx; c.classList.toggle('playing', on&&me);
+    const b=c.querySelector('.pl'); b.setAttribute('aria-pressed', String(on&&me)); c.querySelector('.lbl').textContent = on&&me ? 'Pauză' : 'Ascultă'; });
+  dpp.textContent = on ? '❚❚' : '▶'; dpp.setAttribute('aria-label', on ? 'Pauză' : 'Redă');
+}
+function load(i){ idx=i; A.src='audio/'+SEG[i].file; A.playbackRate=rate; dtt.textContent=(i+1)+'/'+SEG.length+' · '+cards[i].querySelector('h3').textContent; }
+function play(i){ if(i<0||i>=SEG.length) return; if(i!==idx) { reset(); load(i); } A.playbackRate=rate; dock.hidden=false;
+  A.play().catch(()=>{}); if(queue) cards[i].scrollIntoView({behavior: reduce?'auto':'smooth', block:'center'}); }
+function reset(){ cards.forEach(c=>{ c.querySelector('.pb span').style.width='0'; c.querySelectorAll('.tx span').forEach(s=>s.classList.remove('now')); }); }
+A.onplay = () => ui(true); A.onpause = () => ui(false);
+A.onended = () => { cards[idx].classList.add('done'); ui(false);
+  if(queue && idx<SEG.length-1){ play(idx+1); } else { queue=false; } };
+A.ontimeupdate = () => { if(idx<0||!A.duration) return; const f=A.currentTime/A.duration, c=cards[idx];
+  c.querySelector('.pb span').style.width=(f*100)+'%'; c.querySelector('.tm').textContent = fmt(A.currentTime)+' / '+fmt(A.duration);
+  const sp=c.querySelectorAll('.tx span'); let k=cum[idx].findIndex(x=>f<=x); if(k<0) k=sp.length-1; sp.forEach((s,j)=>s.classList.toggle('now', j===k)); };
+cards.forEach((c,i)=>{ c.querySelector('.pl').addEventListener('click', ()=>{ queue=false; if(idx===i && !A.paused){ A.pause(); } else { play(i); } }); });
+document.getElementById('all').addEventListener('click', ()=>{ queue=true; play(0); });
+dpp.addEventListener('click', ()=>{ if(idx<0){ queue=true; play(0); } else if(A.paused){ A.play().catch(()=>{}); } else { A.pause(); } });
+document.getElementById('dprev').addEventListener('click', ()=>play(Math.max(0, idx-1)));
+document.getElementById('dnext').addEventListener('click', ()=>play(Math.min(SEG.length-1, idx+1)));
+const dsp=document.getElementById('dsp');
+dsp.addEventListener('click', ()=>{ rate = rate===1?1.25:(rate===1.25?1.5:1); A.playbackRate=rate; dsp.textContent=rate+'×'; });
+document.getElementById('dx').addEventListener('click', ()=>{ A.pause(); queue=false; dock.hidden=true; });
+</script></body></html>
