@@ -1,0 +1,101 @@
+<!DOCTYPE html><html lang="ro"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Model 2 · Povestea — Scaling Questions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B0B0F;--bl:#2F4BFF;--yl:#FFE45C;--gr:#EEF0F6;--mut:#565B6B}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-snap-type:y proximity;scroll-behavior:smooth;scroll-padding-top:44px}
+body{background:#fff;color:var(--ink);font:18px/1.55 Outfit,system-ui,sans-serif}
+section{min-height:calc(100svh - 44px);display:flex;flex-direction:column;justify-content:center;padding:3rem 1.2rem 3rem 1.2rem;scroll-snap-align:start;max-width:62rem;margin:0 auto}
+.q{font-weight:600;color:var(--bl);margin-bottom:.8rem}
+h1,h2{font:800 clamp(2.4rem,8.5vw,5.6rem)/.98 Outfit,system-ui;letter-spacing:-.03em;max-width:15ch}
+h2{font-size:clamp(2rem,6.5vw,4rem)}
+mark{background:var(--yl);color:var(--ink);padding:0 .12em}
+.p{font-size:clamp(1.1rem,2.6vw,1.45rem);max-width:34rem;margin-top:1.1rem;color:var(--mut)}
+.ruler{position:relative;margin:2.6rem .5rem 1rem;height:5.5rem}
+.ruler .ln{position:absolute;left:0;right:0;top:2.5rem;height:6px;background:var(--ink);border-radius:3px}
+.ruler .tk{position:absolute;top:2.2rem;width:3px;height:1.2rem;background:var(--ink)}
+.ruler .nm{position:absolute;top:3.7rem;font-weight:800;transform:translateX(-50%)}
+.ruler .mk{position:absolute;top:1.55rem;width:2.4rem;height:2.4rem;margin-left:-1.2rem;border-radius:50%;background:var(--bl);border:4px solid #fff;box-shadow:0 0 0 3px var(--bl);left:var(--to);animation:go 2.4s .4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes go{from{left:var(--from)}to{left:var(--to)}}
+.avg{font:800 clamp(2.6rem,9vw,5rem)/1 Outfit,system-ui;margin-top:.4rem}.avg i{font-style:normal;color:var(--bl);padding:0 .15em}
+.st{list-style:none;margin-top:1.8rem;counter-reset:s}
+.st li{display:grid;grid-template-columns:4rem 1fr;gap:.8rem;align-items:baseline;padding:.8rem 0;border-top:3px solid var(--ink)}
+.st li::before{counter-increment:s;content:counter(s);font:800 3.2rem/1 Outfit,system-ui;color:var(--bl)}
+.st b{font:800 clamp(1.4rem,4vw,2.1rem)/1.15 Outfit,system-ui;display:block}
+.st span{color:var(--mut)}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.8rem;margin-top:2rem}
+.day{background:var(--gr);border-radius:14px;padding:1rem}
+.day span{font:800 clamp(1.6rem,5vw,2.4rem)/1 Outfit,system-ui;display:block}
+.day small{color:var(--mut)}
+.day b{display:block;font:800 1.2rem Outfit,system-ui;color:var(--bl);margin-top:.5rem}
+.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2rem;align-items:end;height:19rem}
+.cg{display:flex;gap:.35rem;align-items:flex-end;height:100%;position:relative}
+.cg .b{flex:1;border-radius:8px 8px 0 0;position:relative;min-height:6px}
+.cg .b b{position:absolute;left:0;right:0;top:-1.7rem;text-align:center;font:800 1.15rem Outfit,system-ui}
+.cg .b.a{background:#C9CEDB}.cg .b.z{background:var(--bl)}
+.cd{text-align:center;font-weight:700;margin-top:.4rem}
+.lg{display:flex;gap:1rem;margin-top:1.2rem;color:var(--mut);font-size:.95rem}.lg i{display:inline-block;width:.9rem;height:.9rem;border-radius:3px;margin-right:.35rem;vertical-align:-.1rem}
+.who{display:grid;grid-template-columns:7rem 1fr 4.5rem;gap:.8rem;align-items:center;margin-top:1.1rem}
+.who h3{font:800 1.4rem Outfit,system-ui;color:var(--c)}
+.trk{position:relative;height:18px;background:var(--gr);border-radius:9px}
+.trk .seg{position:absolute;top:0;height:100%;background:var(--c);border-radius:9px}
+.trk .f,.trk .t{position:absolute;top:-4px;width:26px;height:26px;margin-left:-13px;border-radius:50%;border:4px solid #fff;background:var(--c);box-shadow:0 0 0 2px var(--c)}
+.trk .f{background:#fff}
+.who b{font:800 1.8rem Outfit,system-ui;text-align:right}
+.bx{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.8rem;margin-top:2rem}
+.bx div{border:3px solid var(--ink);border-radius:14px;padding:1rem}
+.bx b{font:800 1.3rem Outfit,system-ui;display:block;margin-bottom:.3rem}
+.bx a{color:var(--bl);font-weight:700}
+.dots{position:fixed;right:.6rem;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:.5rem;z-index:20}
+.dots a{width:14px;height:14px;border-radius:50%;border:3px solid var(--ink);background:#fff;display:block}
+.dots a.on{background:var(--ink)}
+.foot{font-size:.9rem;color:var(--mut);margin-top:2rem}
+:focus-visible{outline:3px solid var(--bl);outline-offset:3px}
+@media(max-width:560px){.who{grid-template-columns:5.2rem 1fr 3.6rem}.dots{display:none}.cols{height:15rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ruler .mk{animation:none}}
+</style><style id="sqnav-css">.sqnav{position:sticky;top:0;z-index:100;height:44px;display:flex;align-items:center;gap:.3rem;padding:0 .7rem;background:#12263A;overflow-x:auto;font:600 .85rem/1 system-ui,-apple-system,sans-serif}.sqnav a{color:#DDE7F0;text-decoration:none;padding:.55rem .75rem;border-radius:999px;white-space:nowrap;display:inline-flex;align-items:center;min-height:32px}.sqnav a:hover{background:rgba(255,255,255,.14)}.sqnav a[aria-current=page]{background:#fff;color:#12263A}.sqnav a.h{font-family:Georgia,serif;font-weight:700;color:#fff;margin-right:.3rem}.sqnav a:focus-visible{outline:2px solid #F2A33A;outline-offset:1px}</style></head><body><nav class="sqnav" aria-label="Navigare principală"><a class="h" href="index.html">Scaling Questions</a><a href="index.html">Acasă</a><a href="pe-scurt.html">Pe scurt</a><a href="fise-completate.html">Fișe</a><a href="manual.html">Manual cu voce</a><a href="modele.html" aria-current="page">4 modele</a></nav>
+<nav class="dots" id="dots" aria-label="Secțiuni"></nav>
+<section id="s1"><p class="q">Model 2 · Povestea</p><h1>Un număr de la 0 la 10. <mark>De patru ori.</mark></h1>
+<p class="p">Măsurăm cum se simte cineva față de o temă, facem un exercițiu, apoi măsurăm din nou. La două săptămâni, încă o dată.</p>
+<div class="ruler" id="ruler" aria-hidden="true"></div><p class="p" style="margin-top:0">Scorul mediu, de la prima la ultima aplicare:</p><div class="avg" id="avg"></div></section>
+<section id="s2"><p class="q">Cum se aplică</p><h2>Cinci pași. <mark>Mereu aceiași.</mark></h2>
+<ol class="st"><li><div><b>Alegi tema și scala</b><span>0 = cel mai greu, 10 = rezolvat.</span></div></li><li><div><b>Scorul de dinainte</b><span>Un număr și două întrebări.</span></div></li><li><div><b>Două tehnici NLP</b><span>Între 5 și 15 minute.</span></div></li><li><div><b>Scorul de după</b><span>Același chestionar, trei întrebări.</span></div></li><li><div><b>Sinteza și salvarea</b><span>Datele ajung automat în baza de date.</span></div></li></ol></section>
+<section id="s3"><p class="q">Când</p><h2>Patru date. <mark>Șaisprezece chestionare</mark> la fiecare.</h2><div class="days" id="days"></div>
+<p class="p">La fiecare dată, fiecare persoană aplică toate cele patru chestionare ale ei. Total: 64 de evaluări.</p></section>
+<section id="s4"><p class="q">Ce a ieșit</p><h2>Scorul mediu <mark>urcă la fiecare dată.</mark></h2><div class="cols" id="cols"></div>
+<div class="lg"><span><i style="background:#C9CEDB"></i>înainte</span><span><i style="background:#2F4BFF"></i>după</span></div></section>
+<section id="s5"><p class="q">Cine</p><h2>Patru persoane. <mark>Toate urcă.</mark></h2><div id="who"></div>
+<p class="p">Cercul gol e scorul de start. Cercul plin e scorul final. Numărul din dreapta e creșterea medie.</p></section>
+<section id="s6"><p class="q">Unde găsești totul</p><h2>Trei locuri. <mark>Un singur sistem.</mark></h2>
+<div class="bx"><div><b>Fișele</b>Individuală sau asistată. <a href="fisa-individuala.html">Deschide</a></div><div><b>Rezultatele</b>Pagina cu graficele fiecărei persoane. <a href="fise-completate.html">Deschide</a></div><div><b>Manualul cu voce</b>Fiecare pas, explicat. <a href="manual.html">Deschide</a></div></div>
+<p class="foot">Date demonstrative · aceleași 64 de evaluări ca în toate celelalte modele.</p></section>
+<script src="data.js"></script><script>
+const SQ=window.SQ, $=id=>document.getElementById(id);
+const R=SQ.rows.map(a=>({n:a[0],ti:a[1],ev:a[2],d:a[3],pre:a[4],post:a[5],t:a[6],s:a[7]}));
+const f1=n=>(Math.round(n*10)/10).toString().replace('.',',');
+const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
+const MON=['ian','feb','mar','apr','mai','iun','iul','aug','sep','oct','nov','dec'];
+const dm=s=>{const p=s.split('-');return (+p[2])+' '+MON[+p[1]-1]};
+const G={};R.forEach(r=>{const k=r.n+'|'+r.ti;(G[k]=G[k]||[]).push(r)});
+const GL=Object.values(G).map(g=>g.sort((a,b)=>a.ev-b.ev));
+const gain=g=>g[g.length-1].post-g[0].pre;
+
+const a0=avg(GL.map(g=>g[0].pre)), a1=avg(GL.map(g=>g[g.length-1].post));
+const root=document.documentElement; root.style.setProperty('--from',(a0*10)+'%'); root.style.setProperty('--to',(a1*10)+'%');
+$('avg').innerHTML=f1(a0)+'<i>→</i>'+f1(a1);
+let rl=''; for(let v=0;v<=10;v++){rl+='<span class="tk" style="left:'+(v*10)+'%"></span>'+(v%5===0?'<span class="nm" style="left:'+(v*10)+'%">'+v+'</span>':'');}
+$('ruler').innerHTML='<div class="ln"></div>'+rl+'<span class="mk"></span>';
+const dates=SQ.dates;
+$('days').innerHTML=dates.map((d,i)=>'<div class="day"><span>'+dm(d)+'</span><small>aplicarea '+(i+1)+' din 4</small><b>media: '+f1(avg(R.filter(r=>r.d===d).map(r=>r.post)))+'</b></div>').join('');
+$('cols').innerHTML=dates.map(d=>{const rs=R.filter(r=>r.d===d),p=avg(rs.map(r=>r.pre)),q=avg(rs.map(r=>r.post));
+ return '<div><div class="cg"><div class="b a" style="height:'+(p*10)+'%"><b>'+f1(p)+'</b></div><div class="b z" style="height:'+(q*10)+'%"><b>'+f1(q)+'</b></div></div><div class="cd">'+dm(d)+'</div></div>';}).join('');
+$('who').innerHTML=SQ.persons.map(n=>{const gs=GL.filter(g=>g[0].n===n),s=avg(gs.map(g=>g[0].pre)),e=avg(gs.map(g=>g[g.length-1].post));
+ return '<div class="who" style="--c:'+SQ.col[n]+'"><h3>'+n+'</h3><div class="trk"><span class="seg" style="left:'+(s*10)+'%;width:'+((e-s)*10)+'%"></span><span class="f" style="left:'+(s*10)+'%"></span><span class="t" style="left:'+(e*10)+'%"></span></div><b>+'+f1(e-s)+'</b></div>';}).join('');
+const secs=['s1','s2','s3','s4','s5','s6'];
+$('dots').innerHTML=secs.map((s,i)=>'<a href="#'+s+'" aria-label="Secțiunea '+(i+1)+'"></a>').join('');
+
+const ds=[...document.querySelectorAll('#dots a')],ss=secs.map(s=>document.getElementById(s));
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){ds.forEach((d,i)=>d.classList.toggle('on',ss[i]===e.target));}}),{threshold:.55});ss.forEach(s=>s&&io.observe(s));}
+</script></body></html>
