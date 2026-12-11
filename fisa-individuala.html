@@ -36,8 +36,9 @@ textarea{min-height:5rem;resize:vertical}
 <body><nav class="sqnav" aria-label="Navigare principală"><a class="h" href="index.html">Scaling Questions</a><a href="index.html">Acasă</a><a href="pe-scurt.html">Pe scurt</a><a href="fise-completate.html" aria-current="page">Fișe</a><a href="manual.html">Manual cu voce</a><a href="modele.html">4 modele</a></nav>
 <div class="page"><div class="paper">
 <p style="font:.85rem system-ui;color:var(--muted);margin:0">Master NLP — Evaluare individuală (neasistat)</p>
-<h1>Fișă de lucru — Scaling Questions</h1>
+<h1 data-voice="intro" data-voice-title="Introducere">Fișă de lucru — Scaling Questions</h1>
 <p class="sub">Varianta individuală: aplici tehnica singur/ă, fără facilitator.</p>
+<p><button data-sqv-guide></button></p>
 
 <label for="nume">Numele tău</label>
 <input id="nume" autocomplete="off">
@@ -46,24 +47,24 @@ textarea{min-height:5rem;resize:vertical}
 <label for="tema">Tema pe care o lucrezi</label>
 <input id="tema" autocomplete="off" placeholder="ex: gestionarea stresului la serviciu">
 
-<h2>1. Scala ta</h2>
+<h2 data-voice="pas1" data-voice-title="Pasul 1: scala">1. Scala ta</h2>
 <label for="zero">0 înseamnă…</label>
 <textarea id="zero" placeholder="ex: gândurile limitative sunt foarte puternice"></textarea>
 <label for="zece">10 înseamnă…</label>
 <textarea id="zece" placeholder="ex: mă simt complet liber/ă și încrezător/oare"></textarea>
 
-<h2>2. Înainte de exercițiu</h2>
+<h2 data-voice="pas2" data-voice-title="Pasul 2: scorul de dinainte">2. Înainte de exercițiu</h2>
 <p class="q">„Unde te situezi acum, pe scala de la 0 la 10, în legătură cu această temă?"</p>
 <div class="scores" id="pre"></div>
 <div class="legend"><span>0</span><span>10</span></div>
 <label for="q1">Ce te face să fii la acest scor și nu mai jos?</label>
 <textarea id="q1"></textarea>
 
-<h2>3. Exercițiul</h2>
+<h2 data-voice="pas3" data-voice-title="Pasul 3: tehnicile">3. Exercițiul</h2>
 <label for="tehnica">Ce tehnică / exercițiu NLP ai aplicat?</label>
 <textarea id="tehnica"></textarea>
 
-<h2>4. După exercițiu</h2>
+<h2 data-voice="pas4,pas5" data-voice-title="Pașii 4 și 5: scorul de după și salvarea">4. După exercițiu</h2>
 <p class="q">„Pe aceeași scală, unde te situezi acum, după exercițiu?"</p>
 <div class="scores" id="post"></div>
 <div class="legend"><span>0</span><span>10</span></div>
@@ -146,4 +147,4 @@ $('reset').onclick = () => {
   localStorage.removeItem(KEY); location.reload();
 };
 </script>
-</body></html>
+<script src="voice.js"></script></body></html>
