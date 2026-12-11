@@ -57,18 +57,18 @@ mark{background:var(--yl);color:var(--ink);padding:0 .12em}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ruler .mk{animation:none}}
 </style><style id="sqnav-css">.sqnav{position:sticky;top:0;z-index:100;height:44px;display:flex;align-items:center;gap:.3rem;padding:0 .7rem;background:#12263A;overflow-x:auto;font:600 .85rem/1 system-ui,-apple-system,sans-serif}.sqnav a{color:#DDE7F0;text-decoration:none;padding:.55rem .75rem;border-radius:999px;white-space:nowrap;display:inline-flex;align-items:center;min-height:32px}.sqnav a:hover{background:rgba(255,255,255,.14)}.sqnav a[aria-current=page]{background:#fff;color:#12263A}.sqnav a.h{font-family:Georgia,serif;font-weight:700;color:#fff;margin-right:.3rem}.sqnav a:focus-visible{outline:2px solid #F2A33A;outline-offset:1px}</style></head><body><nav class="sqnav" aria-label="Navigare principală"><a class="h" href="index.html">Scaling Questions</a><a href="index.html">Acasă</a><a href="pe-scurt.html">Pe scurt</a><a href="fise-completate.html">Fișe</a><a href="manual.html">Manual cu voce</a><a href="modele.html" aria-current="page">4 modele</a></nav>
 <nav class="dots" id="dots" aria-label="Secțiuni"></nav>
-<section id="s1"><p class="q">Model 2 · Povestea</p><h1>Un număr de la 0 la 10. <mark>De patru ori.</mark></h1>
+<section id="s1" data-voice="intro" data-voice-title="Introducere"><p class="q">Model 2 · Povestea</p><h1>Un număr de la 0 la 10. <mark>De patru ori.</mark></h1>
 <p class="p">Măsurăm cum se simte cineva față de o temă, facem un exercițiu, apoi măsurăm din nou. La două săptămâni, încă o dată.</p>
-<div class="ruler" id="ruler" aria-hidden="true"></div><p class="p" style="margin-top:0">Scorul mediu, de la prima la ultima aplicare:</p><div class="avg" id="avg"></div></section>
-<section id="s2"><p class="q">Cum se aplică</p><h2>Cinci pași. <mark>Mereu aceiași.</mark></h2>
+<div class="ruler" id="ruler" aria-hidden="true"></div><p class="p" style="margin-top:0">Scorul mediu, de la prima la ultima aplicare:</p><div class="avg" id="avg"></div><p style="margin-top:1rem"><button data-sqv-guide></button></p></section>
+<section id="s2" data-voice="pas1,pas2,pas3,pas4,pas5" data-voice-title="Cinci pași"><p class="q">Cum se aplică</p><h2>Cinci pași. <mark>Mereu aceiași.</mark></h2>
 <ol class="st"><li><div><b>Alegi tema și scala</b><span>0 = cel mai greu, 10 = rezolvat.</span></div></li><li><div><b>Scorul de dinainte</b><span>Un număr și două întrebări.</span></div></li><li><div><b>Două tehnici NLP</b><span>Între 5 și 15 minute.</span></div></li><li><div><b>Scorul de după</b><span>Același chestionar, trei întrebări.</span></div></li><li><div><b>Sinteza și salvarea</b><span>Datele ajung automat în baza de date.</span></div></li></ol></section>
-<section id="s3"><p class="q">Când</p><h2>Patru date. <mark>Șaisprezece chestionare</mark> la fiecare.</h2><div class="days" id="days"></div>
+<section id="s3" data-voice="calendar" data-voice-title="Calendarul"><p class="q">Când</p><h2>Patru date. <mark>Șaisprezece chestionare</mark> la fiecare.</h2><div class="days" id="days"></div>
 <p class="p">La fiecare dată, fiecare persoană aplică toate cele patru chestionare ale ei. Total: 64 de evaluări.</p></section>
-<section id="s4"><p class="q">Ce a ieșit</p><h2>Scorul mediu <mark>urcă la fiecare dată.</mark></h2><div class="cols" id="cols"></div>
+<section id="s4" data-voice="grafic" data-voice-title="Graficul de evoluție"><p class="q">Ce a ieșit</p><h2>Scorul mediu <mark>urcă la fiecare dată.</mark></h2><div class="cols" id="cols"></div>
 <div class="lg"><span><i style="background:#C9CEDB"></i>înainte</span><span><i style="background:#2F4BFF"></i>după</span></div></section>
-<section id="s5"><p class="q">Cine</p><h2>Patru persoane. <mark>Toate urcă.</mark></h2><div id="who"></div>
+<section id="s5" data-voice="interpretare" data-voice-title="Persoanele"><p class="q">Cine</p><h2>Patru persoane. <mark>Toate urcă.</mark></h2><div id="who"></div>
 <p class="p">Cercul gol e scorul de start. Cercul plin e scorul final. Numărul din dreapta e creșterea medie.</p></section>
-<section id="s6"><p class="q">Unde găsești totul</p><h2>Trei locuri. <mark>Un singur sistem.</mark></h2>
+<section id="s6" data-voice="structura" data-voice-title="Unde găsești totul"><p class="q">Unde găsești totul</p><h2>Trei locuri. <mark>Un singur sistem.</mark></h2>
 <div class="bx"><div><b>Fișele</b>Individuală sau asistată. <a href="fisa-individuala.html">Deschide</a></div><div><b>Rezultatele</b>Pagina cu graficele fiecărei persoane. <a href="fise-completate.html">Deschide</a></div><div><b>Manualul cu voce</b>Fiecare pas, explicat. <a href="manual.html">Deschide</a></div></div>
 <p class="foot">Date demonstrative · aceleași 64 de evaluări ca în toate celelalte modele.</p></section>
 <script src="data.js"></script><script>
@@ -92,10 +92,10 @@ $('days').innerHTML=dates.map((d,i)=>'<div class="day"><span>'+dm(d)+'</span><sm
 $('cols').innerHTML=dates.map(d=>{const rs=R.filter(r=>r.d===d),p=avg(rs.map(r=>r.pre)),q=avg(rs.map(r=>r.post));
  return '<div><div class="cg"><div class="b a" style="height:'+(p*10)+'%"><b>'+f1(p)+'</b></div><div class="b z" style="height:'+(q*10)+'%"><b>'+f1(q)+'</b></div></div><div class="cd">'+dm(d)+'</div></div>';}).join('');
 $('who').innerHTML=SQ.persons.map(n=>{const gs=GL.filter(g=>g[0].n===n),s=avg(gs.map(g=>g[0].pre)),e=avg(gs.map(g=>g[g.length-1].post));
- return '<div class="who" style="--c:'+SQ.col[n]+'"><h3>'+n+'</h3><div class="trk"><span class="seg" style="left:'+(s*10)+'%;width:'+((e-s)*10)+'%"></span><span class="f" style="left:'+(s*10)+'%"></span><span class="t" style="left:'+(e*10)+'%"></span></div><b>+'+f1(e-s)+'</b></div>';}).join('');
+ return '<div class="who" style="--c:'+SQ.col[n]+'" data-voice="p-'+n.toLowerCase()+'" data-voice-title="Rezultatele lui '+n+'"><h3>'+n+' <span class="sqv-slot"></span></h3><div class="trk"><span class="seg" style="left:'+(s*10)+'%;width:'+((e-s)*10)+'%"></span><span class="f" style="left:'+(s*10)+'%"></span><span class="t" style="left:'+(e*10)+'%"></span></div><b>+'+f1(e-s)+'</b></div>';}).join('');
 const secs=['s1','s2','s3','s4','s5','s6'];
 $('dots').innerHTML=secs.map((s,i)=>'<a href="#'+s+'" aria-label="Secțiunea '+(i+1)+'"></a>').join('');
 
 const ds=[...document.querySelectorAll('#dots a')],ss=secs.map(s=>document.getElementById(s));
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){ds.forEach((d,i)=>d.classList.toggle('on',ss[i]===e.target));}}),{threshold:.55});ss.forEach(s=>s&&io.observe(s));}
-</script></body></html>
+</script><script src="voice.js"></script></body></html>
