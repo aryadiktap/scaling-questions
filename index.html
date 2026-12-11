@@ -43,6 +43,61 @@ h2{font:800 clamp(1.5rem,5vw,2.1rem)/1.15 "Bricolage Grotesque",Inter,system-ui;
 .foot{margin-top:2rem;color:var(--mut);font-size:.9rem}
 :focus-visible{outline:3px solid var(--amb);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.rl .mk{animation:none}}
+
+.vs .vbox{border-radius:18px;overflow:hidden;background:#12263A;box-shadow:0 12px 32px rgba(18,38,58,.2);aspect-ratio:16/9;margin-top:.8rem}
+.vs video{width:100%;height:100%;display:block;background:#12263A}
+.vnote{font-size:.85rem;color:var(--mut);margin:.6rem 0 .4rem}
+section.blk{margin-bottom:2.8rem}
+.pas{list-style:none;display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));padding:0;margin:.8rem 0 0}
+.pas>li{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.pas figure{background:linear-gradient(180deg,#F8F3E8,#F2EBDD);aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;padding:.6rem;margin:0}
+.pas figure img{max-width:100%;max-height:100%;object-fit:contain}
+.pas .tx{padding:.8rem 1rem 1rem}
+.pas .nn{display:inline-flex;width:2.3rem;height:2.3rem;border-radius:50%;background:var(--teal);color:#fff;font:800 1.15rem Inter,system-ui;align-items:center;justify-content:center;margin-right:.5rem;vertical-align:middle}
+.pas li.b .nn{background:#7B8794}.pas li.a .nn{background:#14532D}
+.pas h3{display:inline;font:800 1.2rem "Bricolage Grotesque",Inter,system-ui;vertical-align:middle}
+.pas p{color:var(--mut);margin:.45rem 0 .2rem;font-size:.98rem}
+.who{display:inline-flex;align-items:center;gap:.4rem;font-size:.8rem;font-weight:700;color:var(--c);margin-top:.3rem}
+.who::before{content:"";width:.75rem;height:.75rem;border-radius:50%;background:var(--c)}
+.ppl{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));margin-top:.8rem}
+.pp{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 10%,#fff),#fff 60%);border:1px solid var(--line);border-top:8px solid var(--c);border-radius:18px;padding:1rem;display:flex;gap:.9rem;align-items:flex-end}
+.pp img{height:11rem;width:auto;flex:none}
+.pp .pb{min-width:0;flex:1}
+.pp h3{font:800 1.45rem "Bricolage Grotesque",Inter,system-ui;color:var(--c)}
+.pp .cl{display:flex;align-items:center;gap:.4rem;font-weight:700;font-size:.9rem;color:var(--ink);margin:.1rem 0}
+.pp .cl i{width:.9rem;height:.9rem;border-radius:50%;background:var(--c)}
+.pp .g{font:800 2.4rem/1 "Bricolage Grotesque",Inter;color:#14532D;margin-top:.2rem}
+.pp .mu{font-size:.82rem;color:var(--mut)}
+.pp .trk{position:relative;height:10px;background:#E4EAEC;border-radius:6px;margin:.5rem 0}
+.pp .trk .seg{position:absolute;top:0;height:100%;background:var(--c);border-radius:6px}
+.pp .pl{display:flex;flex-wrap:wrap;gap:.3rem}
+.pp .pl a{font-size:.74rem;font-weight:700;text-decoration:none;color:var(--c);border:1.5px solid var(--c);border-radius:999px;padding:.2rem .5rem;background:#fff}
+.pp .pl a:hover{background:var(--c);color:#fff}
+.charts{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(20rem,1fr));margin-top:1rem}
+.cbox{background:#fff;border:1px solid var(--line);border-radius:18px;padding:1rem}
+.cbox h3{font:800 1.2rem "Bricolage Grotesque",Inter,system-ui;margin-bottom:.2rem}
+.cbox svg{width:100%;height:auto;display:block}
+.lgd{display:flex;gap:1rem;font-size:.85rem;color:var(--mut);margin-top:.2rem}
+.lgd i{display:inline-block;width:.8rem;height:.8rem;border-radius:3px;margin-right:.3rem;vertical-align:-.1rem}
+.cal{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin-top:.7rem}
+.cal .day{background:#F2F7F6;border-radius:12px;padding:.6rem .3rem;text-align:center}
+.cal .day span{display:block;font:800 1.15rem "Bricolage Grotesque",Inter}
+.cal .day small{display:block;color:var(--mut);font-size:.72rem}
+.cal .day b{display:block;color:var(--teal);font:800 1.3rem Inter;margin-top:.2rem}
+.hmw{overflow-x:auto}
+.hmg{min-width:33rem;font-size:.82rem}
+.hr{display:grid;grid-template-columns:minmax(9.5rem,1.6fr) repeat(5,minmax(2.3rem,1fr)) 3.6rem;gap:2px;margin-bottom:2px;align-items:stretch}
+.hr.hh span{font-weight:700;color:var(--mut);text-align:center;font-size:.72rem;padding:.2rem 0}
+.hr .hl{padding:.3rem .4rem;border-left:5px solid var(--c);background:#F7F9F8;display:flex;align-items:center}
+.hr .hc{display:flex;align-items:center;justify-content:center;font-weight:800;min-height:1.9rem;border-radius:4px}
+.hr .hg{display:flex;align-items:center;justify-content:center;font-weight:800;color:#14532D}
+.hp{font:800 .95rem "Bricolage Grotesque",Inter;color:var(--c);margin:.5rem 0 .15rem}
+.concl{display:flex;gap:1.2rem;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:1rem;flex-wrap:wrap}
+.concl img{width:min(22rem,100%);height:auto;border-radius:12px;background:#F8F3E8}
+.concl .ct{flex:1;min-width:14rem}
+.concl h3{font:800 1.3rem "Bricolage Grotesque",Inter}
+.big2{font:800 1.55rem/1.2 "Bricolage Grotesque",Inter;margin:.3rem 0}
+.big2 b{color:#14532D}
 </style><style id="sqnav-css">.sqnav{position:sticky;top:0;z-index:100;height:44px;display:flex;align-items:center;gap:.3rem;padding:0 .7rem;background:#12263A;overflow-x:auto;font:600 .85rem/1 system-ui,-apple-system,sans-serif}.sqnav a{color:#DDE7F0;text-decoration:none;padding:.55rem .75rem;border-radius:999px;white-space:nowrap;display:inline-flex;align-items:center;min-height:32px}.sqnav a:hover{background:rgba(255,255,255,.14)}.sqnav a[aria-current=page]{background:#fff;color:#12263A}.sqnav a.h{font-family:Georgia,serif;font-weight:700;color:#fff;margin-right:.3rem}.sqnav a:focus-visible{outline:2px solid #F2A33A;outline-offset:1px}</style></head><body><nav class="sqnav" aria-label="Navigare principală"><a class="h" href="index.html">Scaling Questions</a><a href="index.html" aria-current="page">Acasă</a><a href="pe-scurt.html">Pe scurt</a><a href="fise-completate.html">Fișe</a><a href="manual.html">Manual cu voce</a><a href="modele.html">4 modele</a></nav>
 <header class="hero"><div class="hi"><p class="eb">Master NLP</p><h1>Scaling Questions</h1>
 <p class="l">Un număr de la 0 la 10, înainte și după un exercițiu. Repetat la două săptămâni. Aici vezi cum se aplică, cum arată rezultatele și cum e construit sistemul.</p>
@@ -50,10 +105,20 @@ h2{font:800 clamp(1.5rem,5vw,2.1rem)/1.15 "Bricolage Grotesque",Inter,system-ui;
 <div class="cta"><a class="b1" href="manual.html">Începe cu manualul cu voce</a><button class="b2" id="vo" type="button">▶ Ascultă introducerea</button><a class="b2" href="pe-scurt.html">Vezi rezultatele pe scurt</a></div></div></header>
 <main class="w">
 <h2>Rezultatul, într-o privire</h2><p class="sub">Date demonstrative, aceleași în toate paginile.</p><div class="st" id="kp"><div><b>16 / 16</b><span>chestionare care au ajuns mai sus</span></div><div><b>4 × 4 × 4</b><span>persoane × chestionare × aplicări</span></div></div>
-<h2>Metoda, în cinci pași</h2><p class="sub">Aceiași la fiecare aplicare.</p>
-<ol class="steps"><li><b>1</b><span>Alegi tema și scala</span></li><li class="b"><b>2</b><span>Scor înainte</span></li><li><b>3</b><span>Două tehnici NLP</span></li><li class="a"><b>4</b><span>Scor după</span></li><li><b>5</b><span>Sinteza și salvarea</span></li></ol>
-<h2>Toate paginile</h2><p class="sub">Aceleași culori și aceeași bară de navigare peste tot.</p>
+<section class="vs blk" id="video"><h2>Povestea, în 78 de secunde</h2><p class="sub">Un desen animat cu cele patru persoane: ce au creat, ce au făcut, cum au aplicat, ce au aflat. Cu voce, muzică și subtitrări.</p>
+<div class="vbox"><video id="introv" controls preload="metadata" poster="video/poster.jpg" playsinline><source src="video/intro.mp4" type="video/mp4"><track kind="captions" srclang="ro" label="Română" src="video/intro.vtt" default>Browserul tău nu poate reda videoclipul. <a href="video/intro.mp4">Descarcă-l aici</a>.</video></div>
+<p class="vnote">Voce ElevenLabs · muzică originală generată · personajele sunt desene fictive, colorate ca în fișe.</p>
+<p><button data-sqv-guide></button> <span class="vnote">Ghidul citește pe rând pașii, persoanele și graficele de mai jos.</span></p></section>
+<section class="blk" id="pasi" data-voice="pas1,pas2,pas3,pas4,pas5" data-voice-title="Metoda în cinci pași" data-guide="skip"><h2>Metoda, în cinci pași</h2><p class="sub">Aceiași la fiecare aplicare. Apasă pe Ascultă la orice pas.</p><ol class="pas"><li data-voice="pas1" data-voice-title="Pasul 1: Alegi tema și scala"><figure><img src="img/step1.webp" alt="Ramona desenează o linie, cu o față tristă la un capăt și una veselă la celălalt" width="860" height="719" loading="lazy"></figure><div class="tx"><span class="nn">1</span><h3>Alegi tema și scala</h3><p>0 înseamnă cel mai greu, 10 înseamnă rezolvat. O desenezi cu cuvintele tale.</p><span class="who" style="--c:#2E7D52">Ramona</span></div></li><li class="b" data-voice="pas2" data-voice-title="Pasul 2: Scorul de dinainte"><figure><img src="img/step2.webp" alt="Liliana stă lângă o scală, gânditoare, cu două bule cu semne de întrebare" width="860" height="721" loading="lazy"></figure><div class="tx"><span class="nn">2</span><h3>Scorul de dinainte</h3><p>Alegi un număr și răspunzi la două întrebări: de ce nu mai jos, și ce ar urca un punct.</p><span class="who" style="--c:#2460A7">Liliana</span></div></li><li data-voice="pas3" data-voice-title="Pasul 3: Două tehnici NLP"><figure><img src="img/step3.webp" alt="Loredana meditează, cu un bec, o ancoră și un cronometru lângă ea" width="860" height="1070" loading="lazy"></figure><div class="tx"><span class="nn">3</span><h3>Două tehnici NLP</h3><p>Lucrezi 5–15 minute cu două tehnici, de exemplu vizualizare și ancorare.</p><span class="who" style="--c:#7340B5">Loredana</span></div></li><li class="a" data-voice="pas4" data-voice-title="Pasul 4: Scorul de după"><figure><img src="img/step4.webp" alt="Cosmin împinge marcajul în sus pe scală, bucuros, cu trei bife deasupra" width="860" height="982" loading="lazy"></figure><div class="tx"><span class="nn">4</span><h3>Scorul de după</h3><p>Aceeași scală, trei întrebări. Diferența arată cât s-a schimbat.</p><span class="who" style="--c:#D05020">Cosmin</span></div></li><li data-voice="pas5" data-voice-title="Pasul 5: Sinteza și salvarea"><figure><img src="img/step5.webp" alt="Ramona apasă butonul de trimitere pe tabletă, iar datele pleacă spre un tabel și un grafic" width="860" height="1016" loading="lazy"></figure><div class="tx"><span class="nn">5</span><h3>Sinteza și salvarea</h3><p>Notezi ce s-a schimbat și apeși Trimite. Datele ajung în foaie, rezultatele în grafice.</p><span class="who" style="--c:#2E7D52">Ramona</span></div></li></ol></section>
+<section class="blk" id="cine"><h2>Cine sunt cele patru persoane</h2><p class="sub">Fiecare are culoarea ei, aceeași în toate paginile: Ramona verde, Liliana albastru, Loredana violet, Cosmin portocaliu.</p><div class="ppl" id="ppl"></div></section>
+<section class="blk" id="grafice"><h2>Rezultatele, în grafice</h2><p class="sub">Aceleași 64 de evaluări, citite din același fișier de date ca în toate paginile.</p>
+<div class="concl" id="conclw" data-voice="pescurt-rezumat" data-voice-title="Concluzia pe scurt"><img src="img/rezultate.webp" alt="Cele patru persoane aplaudă lângă un grafic care urcă" width="860" height="595" loading="lazy"><div class="ct" id="concl"></div></div>
+<div class="charts"><div class="cbox" data-voice="calendar" data-voice-title="Calendarul"><h3>Patru date, șaisprezece chestionare la fiecare</h3><div class="cal" id="cal"></div><p class="vnote">Scorul mediu „după", la fiecare dată.</p></div>
+<div class="cbox" data-voice="grafic" data-voice-title="Graficul de evoluție"><h3>Scorul mediu urcă la fiecare dată</h3><svg id="lc" viewBox="0 0 640 300" role="img" aria-label="Scorul mediu înainte și după, la patru date"></svg><div class="lgd"><span><i style="background:#AEB9BE"></i>înainte</span><span><i style="background:#1F5C55"></i>după</span></div></div></div>
+<div class="cbox" style="margin-top:1rem" data-voice="harta" data-voice-title="Harta scorurilor"><h3>Toate cele 64 de scoruri, pe o hartă</h3><p class="vnote">Cu cât e mai închis, cu atât scorul e mai mare. Ultima coloană arată creșterea totală.</p><div class="hmw"><div class="hmg" id="hm"></div></div></div></section>
+<h2 data-voice="structura,variante" data-voice-title="Unde găsești totul">Toate paginile</h2><p class="sub">Aceleași culori și aceeași bară de navigare peste tot.</p>
 <div class="tiles">
+<a class="t main" href="#video"><b>Videoclipul de 78 de secunde</b><span>Povestea, cu voce, muzică și subtitrări.</span></a>
 <a class="t main" href="manual.html"><b>Manual cu voce</b><span>12 pași cu schiță și voce. Redă tot, de la cap la coadă.</span></a>
 <a class="t" href="pe-scurt.html"><b>Pe scurt</b><span>Harta celor 64 de scoruri, calendar, structură.</span></a>
 <a class="t" href="fise-completate.html"><b>Fișe completate</b><span>Grafic pe persoană și toate întrebările.<span class="pp"><i style="background:#2E7D52"></i><i style="background:#2460A7"></i><i style="background:#7340B5"></i><i style="background:#D05020"></i></span></span></a>
@@ -73,8 +138,51 @@ h2{font:800 clamp(1.5rem,5vw,2.1rem)/1.15 "Bricolage Grotesque",Inter,system-ui;
   var gs=Object.keys(G).map(function(k){var g=G[k].sort(function(a,b){return a[2]-b[2]});return g[g.length-1][5]-g[0][4]});
   var m=gs.reduce(function(a,b){return a+b},0)/gs.length;
   document.getElementById('kp').innerHTML='<div><b>'+gs.filter(function(x){return x>0}).length+' / '+gs.length+'</b><span>chestionare care au ajuns mai sus decât au pornit</span></div><div><b>+'+f1(m)+'</b><span>puncte, creștere medie pe chestionar</span></div><div><b>4 × 4 × 4</b><span>persoane × chestionare × aplicări</span></div><div><b>2 săpt.</b><span>între aplicări, din 1 oct până în 12 nov</span></div>';}
- var A=new Audio(),b=document.getElementById('vo');
- b.addEventListener('click',function(){if(!A.paused){A.pause();b.textContent='▶ Ascultă introducerea';return;}A.src='audio/01-intro.mp3';A.play().catch(function(){});b.textContent='❚❚ Pauză';});
+ var A=new Audio(),b=document.getElementById('vo');window.__hubA=A;
+ b.addEventListener('click',function(){if(window.SQV)SQV.stop();var vv=document.getElementById('introv');if(vv)vv.pause();if(!A.paused){A.pause();b.textContent='▶ Ascultă introducerea';return;}A.src='audio/01-intro.mp3';A.play().catch(function(){});b.textContent='❚❚ Pauză';});
  A.onended=function(){b.textContent='▶ Ascultă introducerea'};
 })();
-</script></body></html>
+</script>
+<script>
+(function(){
+ var SQ=window.SQ; if(!SQ) return;
+ var $=function(i){return document.getElementById(i)};
+ var COL=SQ.col,P=SQ.persons,CN={Ramona:'verde',Liliana:'albastru',Loredana:'violet',Cosmin:'portocaliu'};
+ var f1=function(n){return (Math.round(n*10)/10).toString().replace('.',',')};
+ var avg=function(a){return a.reduce(function(x,y){return x+y},0)/a.length};
+ var MON=['ian','feb','mar','apr','mai','iun','iul','aug','sep','oct','nov','dec'];
+ var dm=function(s){var p=s.split('-');return (+p[2])+' '+MON[+p[1]-1]};
+ var R=SQ.rows.map(function(a){return {n:a[0],ti:a[1],ev:a[2],d:a[3],pre:a[4],post:a[5],t:a[6]}});
+ var G={};R.forEach(function(r){var k=r.n+'|'+r.ti;(G[k]=G[k]||[]).push(r)});
+ var GL=Object.keys(G).map(function(k){return G[k].sort(function(a,b){return a.ev-b.ev})});
+ var gain=function(g){return g[g.length-1].post-g[0].pre};
+ var dates=SQ.dates;
+ var up=R.filter(function(r){return r.post>r.pre}).length;
+ var s0=avg(GL.map(function(g){return g[0].pre})),s1=avg(GL.map(function(g){return g[g.length-1].post}));
+ $('concl').innerHTML='<h3>Concluzia</h3><p class="big2">Toate cele <b>'+GL.length+'</b> chestionare au ajuns mai sus decât au pornit.</p><p>Scorul a urcat în '+up+' din '+R.length+' aplicări, iar scorul mediu a crescut de la '+f1(s0)+' la '+f1(s1)+'. Unele sesiuni au stagnat sau au scăzut, apoi au revenit: contează traseul, nu un singur scor.</p>';
+ var pre=dates.map(function(d){return avg(R.filter(function(r){return r.d===d}).map(function(r){return r.pre}))});
+ var post=dates.map(function(d){return avg(R.filter(function(r){return r.d===d}).map(function(r){return r.post}))});
+ $('cal').innerHTML=dates.map(function(d,i){return '<div class="day"><span>'+dm(d)+'</span><small>aplicarea '+(i+1)+'</small><b>'+f1(post[i])+'</b></div>'}).join('');
+ var W=640,H=300,L=44,Rr=22,T=22,B=44,pw=W-L-Rr,ph=H-T-B,X=function(i){return L+i*pw/(dates.length-1)},Y=function(v){return T+ph*(1-v/10)};
+ var s='<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F5C55" stop-opacity=".30"/><stop offset="1" stop-color="#1F5C55" stop-opacity="0"/></linearGradient></defs>';
+ for(var v=0;v<=10;v+=2){s+='<line x1="'+L+'" x2="'+(W-Rr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#D6CFBF"/><text x="'+(L-8)+'" y="'+(Y(v)+5)+'" font-size="14" fill="#4E5D6B" text-anchor="end">'+v+'</text>';}
+ s+='<path d="M'+X(0)+','+Y(post[0])+post.map(function(p,i){return ' L'+X(i)+','+Y(p)}).join('')+' L'+X(dates.length-1)+','+Y(0)+' L'+X(0)+','+Y(0)+' Z" fill="url(#ga)"/>';
+ [['#AEB9BE',pre,4,17],['#1F5C55',post,5,-12]].forEach(function(c){
+  s+='<polyline fill="none" stroke="'+c[0]+'" stroke-width="'+c[2]+'" stroke-linejoin="round" stroke-linecap="round" points="'+c[1].map(function(p,i){return X(i)+','+Y(p)}).join(' ')+'"/>';
+  c[1].forEach(function(p,i){s+='<circle cx="'+X(i)+'" cy="'+Y(p)+'" r="6" fill="'+c[0]+'"/><text x="'+X(i)+'" y="'+(Y(p)+c[3])+'" font-size="15" font-weight="700" fill="'+c[0]+'" text-anchor="middle">'+f1(p)+'</text>';});});
+ dates.forEach(function(d,i){s+='<text x="'+X(i)+'" y="'+(H-14)+'" font-size="14" fill="#4E5D6B" text-anchor="middle">'+dm(d)+'</text>';});
+ $('lc').innerHTML=s;
+ var shade=function(v){var l=96-v*6.4;return 'background:hsl(172,45%,'+l+'%);color:'+(v>=7?'#fff':'#12263A')};
+ var h='<div class="hr hh"><span></span><span>Start</span>'+dates.map(function(d){return '<span>'+dm(d)+'</span>'}).join('')+'<span>Total</span></div>';
+ P.forEach(function(n){h+='<div class="hp" style="--c:'+COL[n]+'">'+n+'</div>';
+  GL.filter(function(g){return g[0].n===n}).forEach(function(g){h+='<div class="hr" style="--c:'+COL[n]+'"><span class="hl">'+g[0].t+'</span><span class="hc" style="'+shade(g[0].pre)+'">'+g[0].pre+'</span>'+g.map(function(r){return '<span class="hc" style="'+shade(r.post)+'">'+r.post+'</span>'}).join('')+'<span class="hg">▲ +'+gain(g)+'</span></div>';});});
+ $('hm').innerHTML=h;
+ $('ppl').innerHTML=P.map(function(n){var gs=GL.filter(function(g){return g[0].n===n}),a=avg(gs.map(function(g){return g[0].pre})),e=avg(gs.map(function(g){return g[g.length-1].post}));
+  return '<article class="pp" style="--c:'+COL[n]+'" data-voice="p-'+n.toLowerCase()+'" data-voice-title="Rezultatele lui '+n+'"><img src="img/p-'+n.toLowerCase()+'.webp" alt="'+n+', personaj desenat, cu pulover '+CN[n]+'" width="180" height="560" loading="lazy"><div class="pb"><h3>'+n+'</h3><p class="cl"><i></i>'+CN[n]+'</p><p class="g">+'+f1(e-a)+'</p><p class="mu">de la '+f1(a)+' la '+f1(e)+', media celor patru chestionare</p><div class="trk"><span class="seg" style="left:'+(a*10)+'%;width:'+((e-a)*10)+'%"></span></div><div class="pl">'+gs.map(function(g){return '<a href="fisa-'+n.toLowerCase()+'-'+g[0].ti+'.html">'+g[0].t+' <b>+'+gain(g)+'</b></a>'}).join('')+'</div></div></article>';}).join('');
+ var vid=$('introv');
+ if(vid){vid.addEventListener('play',function(){if(window.__hubA)__hubA.pause();if(window.SQV)SQV.stop();var b=$('vo');if(b)b.textContent='▶ Ascultă introducerea';});}
+})();
+</script>
+<script src="voice.js"></script>
+<script>if(window.SQV){SQV.onstate=function(on){if(on){var v=document.getElementById('introv');if(v)v.pause();if(window.__hubA)__hubA.pause();var b=document.getElementById('vo');if(b)b.textContent='▶ Ascultă introducerea';}};}</script>
+</body></html>
