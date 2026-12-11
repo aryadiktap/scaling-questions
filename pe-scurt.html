@@ -76,15 +76,16 @@ table.hm{border-collapse:collapse;width:100%;min-width:34rem}
 <nav class="nav"><div class="in"><b>Pe scurt</b><a href="#rezumat">Rezumat</a><a href="#cum">Cum merge</a><a href="#calendar">Calendar</a><a href="#harta">Scoruri</a><a href="#persoane">Persoane</a><a href="#structura">Structură</a></div></nav>
 <div class="wrap">
 
-<section class="hero" id="rezumat">
+<section class="hero" id="rezumat" data-voice="pescurt-rezumat" data-voice-title="Rezultatul pe scurt">
  <span class="tag">Master NLP · Scaling Questions</span>
  <h1>Rezultatul, într-o privire</h1>
  <p class="verdict" id="verdict"></p>
  <div class="stats" id="stats"></div>
+ <p style="margin-top:.8rem"><button data-sqv-guide></button></p>
  <span class="demo"><b>Date demonstrative.</b> Scorurile sunt simulate pentru prezentare.</span>
 </section>
 
-<section id="cum">
+<section id="cum" data-voice="pas1,pas2,pas3,pas4,pas5" data-voice-title="Metoda în cinci pași">
  <span class="tag">Metoda</span><h2>Cum funcționează, în 5 pași</h2>
  <p class="lead">Același chestionar se aplică la fiecare două săptămâni. De obicei scorul pornește de unde a rămas data trecută. Între două sesiuni poate scădea puțin sau sta pe loc, apoi revine.</p>
  <div class="steps">
@@ -96,26 +97,26 @@ table.hm{border-collapse:collapse;width:100%;min-width:34rem}
  </div>
 </section>
 
-<section id="calendar">
+<section id="calendar" data-voice="calendar" data-voice-title="Calendarul">
  <span class="tag">Calendar</span><h2>4 date, toate cele 16 chestionare la fiecare</h2>
  <p class="lead">Înălțimea barei este scorul mediu „după", pentru toate persoanele și toate chestionarele.</p>
  <div class="cal" id="cal"></div>
 </section>
 
-<section id="harta">
+<section id="harta" data-voice="harta" data-voice-title="Harta scorurilor">
  <span class="tag">Scoruri</span><h2>Toate cele 64 de scoruri, pe o singură hartă</h2>
  <p class="lead">Fiecare căsuță este scorul „după" la acea aplicare. Cu cât e mai închis, cu atât scorul e mai mare. Ultima coloană arată creșterea totală. Un scor care coboară sau rămâne la fel într-o sesiune este o fluctuație normală.</p>
  <div class="hmw"><table class="hm" id="hm"></table></div>
  <div class="legend"><span>0</span><span class="gr"></span><span>10</span><span>· „Start" = scorul de la prima evaluare, înainte de exercițiu</span></div>
 </section>
 
-<section id="persoane">
+<section id="persoane" data-voice="interpretare" data-voice-title="Cum citești creșterea">
  <span class="tag">Persoane</span><h2>Creșterea fiecărei persoane</h2>
  <p class="lead">Numărul mare este creșterea medie pe chestionar, de la start până la ultima aplicare. Apasă pe un chestionar ca să vezi fișa completă.</p>
  <div class="people" id="people"></div>
 </section>
 
-<section id="structura">
+<section id="structura" data-voice="structura,variante" data-voice-title="Structura proiectului">
  <span class="tag">Structura proiectului</span><h2>Cum e construit, într-o schemă</h2>
  <div class="flow">
   <div class="fb">Fișa<small>individuală sau asistată</small></div><div class="ar">→</div>
@@ -192,10 +193,10 @@ $('people').innerHTML = P.map(n=>{
   const gs=[1,2,3,4].map(ti=>grp[n+'|'+ti]);
   const s0=avg(gs.map(g=>g[0].pre));
   const series=[s0].concat(dates.map(d=>avg(gs.map(g=>g.find(r=>r.d===d).post))));
-  return `<div class="pc" style="--c:${COL[n]}"><h3>${n}</h3>
+  return `<div class="pc" style="--c:${COL[n]}" data-voice="p-${n.toLowerCase()}" data-voice-title="Rezultatele lui ${n}"><h3>${n}</h3>
    <div class="big">+${f1(avg(gs.map(gain)))}</div>
    <div class="sub">de la ${f1(s0)} la ${f1(series[series.length-1])} (media celor 4 chestionare)</div>
    ${spark(series,COL[n])}
    <div class="pills">${gs.map(g=>`<a href="fisa-${n.toLowerCase()}-${g[0].ti}.html" title="${g[0].t}">${g[0].ti}. ${g[0].t} <b>+${gain(g)}</b></a>`).join('')}</div></div>`;
 }).join('');
-</script></body></html>
+</script><script src="voice.js"></script></body></html>
