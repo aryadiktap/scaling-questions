@@ -32,6 +32,7 @@ h1{font:900 clamp(2rem,6.5vw,3.6rem)/1.05 Nunito,system-ui;letter-spacing:-.02em
 <p class="k">Model 4 · Scara</p><h1>Fiecare persoană urcă o scară.</h1>
 <p class="sub">Alege o persoană. Fiecare chestionar este o scară de la 0 la 10, iar fiecare bară este o aplicare. Sub scară vezi ce s-a schimbat la fiecare pas.</p>
 <div class="tabs" id="tabs" role="tablist" aria-label="Persoane"></div>
+<p><button data-sqv-guide></button></p>
 <div class="hero" id="hero"></div>
 <div class="grid" id="grid"></div>
 <p class="foot">Date demonstrative · aceleași 64 de evaluări ca în toate celelalte modele.</p>
@@ -65,10 +66,12 @@ function render(){
  const c=SQ.col[cur]; document.documentElement.style.setProperty('--c',c);
  const gs=GL.filter(g=>g[0].n===cur), s=avg(gs.map(g=>g[0].pre)), e=avg(gs.map(g=>g[g.length-1].post));
  $('tabs').innerHTML=SQ.persons.map(p=>'<button type="button" role="tab" data-p="'+p+'" style="--p:'+SQ.col[p]+'" aria-selected="'+(p===cur)+'"><i></i>'+p+'</button>').join('');
+ var hh=$('hero');hh.setAttribute('data-voice','p-'+cur.toLowerCase());hh.setAttribute('data-voice-title','Rezultatele lui '+cur);hh.setAttribute('data-voice-pos','after');hh.setAttribute('data-sqv','');
  $('hero').innerHTML='<b>+'+f1(e-s)+'</b><p>'+cur+' a urcat, în medie, de la '+f1(s)+' la '+f1(e)+' pe scara de la 0 la 10, la cele patru chestionare.</p>';
- $('grid').innerHTML=gs.map(g=>'<article class="lad"><h3>'+g[0].t+'</h3><div class="g">+'+gain(g)+' puncte · '+g[0].pre+' → '+g[g.length-1].post+'</div>'+ladder(g,c)+
+ $('grid').innerHTML=gs.map(g=>'<article class="lad" data-voice="q-'+g[0].n.toLowerCase()+'-'+g[0].ti+'" data-voice-title="'+g[0].t+'"><h3>'+g[0].t+'</h3><div class="g">+'+gain(g)+' puncte · '+g[0].pre+' → '+g[g.length-1].post+'</div>'+ladder(g,c)+
    '<ul class="tl">'+g.map(r=>'<li><b>'+dm(r.d)+'</b><span>'+r.pre+' → '+r.post+' · '+r.s+'</span></li>').join('')+'</ul></article>').join('');
+ if(window.SQV)SQV.scan();
 }
 $('tabs').addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('button');if(!b)return;cur=b.dataset.p;render();});
 render();
-</script></body></html>
+</script><script src="voice.js"></script></body></html>
